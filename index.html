@@ -1014,6 +1014,7 @@
             id="loginPhoneInput" 
             required 
             autofocus
+            oninput="document.getElementById('loginAdminPinBox').classList.add('hidden')"
             placeholder="" 
             class="w-full px-4 py-2.5 text-sm sm:text-base font-bold rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-indigo-500 transition font-mono text-center tracking-widest"
           >
@@ -1330,14 +1331,7 @@
         localStorage.setItem(CUSTOMER_PHONES_KEY, JSON.stringify(customerPhones));
       }
 
-      const storedUserPhone = localStorage.getItem(CURRENT_USER_PHONE_KEY);
-      if (storedUserPhone === null) {
-        // Tự động đăng nhập sẵn quyền Admin khi mới mở
-        loggedInPhone = adminPhone;
-        localStorage.setItem(CURRENT_USER_PHONE_KEY, loggedInPhone);
-      } else {
-        loggedInPhone = storedUserPhone;
-      }
+      loggedInPhone = localStorage.getItem(CURRENT_USER_PHONE_KEY) || '';
       // Nếu máy đã lưu số admin cũ thì cập nhật ngay sang số mới
       if (cleanPhone(loggedInPhone) === '0988888888') {
         loggedInPhone = '0877642888';
