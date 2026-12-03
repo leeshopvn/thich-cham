@@ -68,7 +68,7 @@
 
   <!-- TOP HEADER (FULL SCREEN 100% WIDTH, RESPONSIVE CHO MỌI THIẾT BỊ) -->
   <header class="sticky top-0 z-40 w-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm px-2.5 sm:px-4 lg:px-6">
-    <div class="w-full flex items-center justify-between h-14 sm:h-15 py-1.5 sm:py-2.5 gap-2">
+    <div class="w-full flex flex-wrap items-center justify-between min-h-[3.25rem] py-1.5 sm:py-2 gap-1.5 sm:gap-2">
       
       <!-- Brand -->
       <div class="flex items-center space-x-2 sm:space-x-3 overflow-hidden">
@@ -365,13 +365,7 @@
           </div>
           
           <div class="flex items-center gap-2">
-            <!-- Gợi ý cuộn trên màn hình nhỏ -->
-            <div class="text-[10px] text-slate-400 hidden sm:flex items-center gap-1 mr-1">
-              <i data-lucide="arrow-left-right" class="w-3 h-3"></i>
-              <span>Vuốt ngang để xem</span>
-            </div>
-
-            <!-- Nút Thêm đơn (Đã chuyển xuống bên phải của dòng Bảng Quản Trị Đơn Hàng) -->
+            <!-- Nút Thêm đơn -->
             <button id="addNewOrderMainBtn" onclick="openModal()" class="inline-flex items-center gap-1 sm:gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-600/30 transition whitespace-nowrap cursor-pointer flex-shrink-0">
               <i data-lucide="plus" class="w-3.5 h-3.5"></i>
               <span>Thêm đơn</span>
@@ -379,9 +373,14 @@
           </div>
         </div>
 
-        <!-- Khung chứa bảng có cuộn ngang linh hoạt -->
-        <div class="overflow-x-auto w-full max-h-[calc(100vh-320px)] min-h-[280px]">
-          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+        <!-- GIAO DIỆN MOBILE CARD (CHỈ HIỆN TRÊN ĐIỆN THOẠI < 768px) -->
+        <div id="ordersMobileCardList" class="md:hidden divide-y divide-slate-100 dark:divide-slate-800/70">
+          <!-- Render động dạng thẻ tối ưu cho điện thoại -->
+        </div>
+
+        <!-- GIAO DIỆN BẢNG DESKTOP / TABLET (>= 768px) -->
+        <div class="hidden md:block overflow-x-auto w-full max-h-[calc(100vh-300px)] min-h-[280px]">
+          <table class="w-full table-auto text-left border-collapse text-[11px] xl:text-xs">
             <thead class="sticky top-0 z-20">
               <tr id="ordersTableHeadRow" class="border-b border-slate-200 dark:border-slate-800 bg-slate-100/95 dark:bg-slate-800/95 backdrop-blur-sm text-[10px] sm:text-[11px] uppercase font-semibold text-slate-500 dark:text-slate-400 tracking-wider">
                 <!-- Render động tiêu đề bảng theo tab -->
@@ -468,18 +467,24 @@
           </div>
         </div>
 
-        <div class="overflow-x-auto w-full max-h-[calc(100vh-300px)] min-h-[300px]">
+        <!-- GIAO DIỆN MOBILE CARD SỔ CÔNG NỢ (< 768px) -->
+        <div id="debtMobileCardList" class="md:hidden divide-y divide-slate-100 dark:divide-slate-800/70">
+          <!-- Render động dạng thẻ trên điện thoại -->
+        </div>
+
+        <!-- GIAO DIỆN BẢNG SỔ CÔNG NỢ DESKTOP (>= 768px) -->
+        <div class="hidden md:block overflow-x-auto w-full max-h-[calc(100vh-300px)] min-h-[300px]">
           <table class="w-full text-left border-collapse text-xs sm:text-sm">
             <thead class="sticky top-0 z-20">
               <tr class="border-b border-slate-200 dark:border-slate-800 bg-slate-100/95 dark:bg-slate-800/95 backdrop-blur-sm text-[11px] uppercase font-semibold text-slate-500 dark:text-slate-400 tracking-wider">
                 <th class="py-2.5 px-3 text-center w-12">STT</th>
                 <th class="py-2.5 px-3 text-center whitespace-nowrap">Ngày ghi nhận</th>
                 <th class="py-2.5 px-3 whitespace-nowrap">Loại giao dịch</th>
-                <th class="py-2.5 px-4 min-w-[260px]">Nội dung nợ / Diễn giải</th>
+                <th class="py-2.5 px-4 min-w-[240px]">Nội dung nợ / Diễn giải</th>
                 <th class="py-2.5 px-3 whitespace-nowrap">Mã tham chiếu / Ngân hàng</th>
                 <th class="py-2.5 px-4 text-right whitespace-nowrap text-rose-600 dark:text-rose-400 font-bold">Số tiền nợ (-)</th>
                 <th class="py-2.5 px-4 text-right whitespace-nowrap text-emerald-600 dark:text-emerald-400 font-bold">Số tiền nạp (+)</th>
-                <th class="py-2.5 px-3 text-center w-16">Xóa</th>
+                <th id="debtActionColHeader" class="py-2.5 px-3 text-center w-16">Xóa</th>
               </tr>
             </thead>
             <tbody id="debtLedgerTableBody" class="divide-y divide-slate-100 dark:divide-slate-800/60 font-sans">
@@ -2385,26 +2390,25 @@
       const isViet = selectedCategory === 'VIET';
 
       theadRow.innerHTML = `
-        <th class="py-2.5 px-3 text-left w-12">STT</th>
-        <th class="py-2.5 px-3 text-left whitespace-nowrap">Ngày tháng</th>
-        <th class="py-2.5 px-4 text-left min-w-[340px]">Tên sản phẩm (SP)</th>
-        <th class="py-2.5 px-3 text-left min-w-[110px]">Số lượng</th>
-        <th class="py-2.5 px-3 text-left min-w-[140px] sm:min-w-[160px] whitespace-nowrap">Order</th>
-        <th class="py-2.5 px-3 text-left min-w-[200px] sm:min-w-[230px] max-w-[280px]">Link SP</th>
-        <th class="py-2.5 px-3 text-left whitespace-nowrap">Kho</th>
-        <th class="py-2.5 px-3 text-left min-w-[170px]">Tracking</th>
+        <th class="py-2 px-1.5 xl:px-2.5 text-center w-8">STT</th>
+        <th class="py-2 px-1.5 xl:px-2.5 text-left whitespace-nowrap">Ngày</th>
+        <th class="py-2 px-1.5 xl:px-2.5 text-left whitespace-nowrap">Tên sản phẩm (SP)</th>
+        <th class="py-2 px-1.5 xl:px-2.5 text-left whitespace-nowrap">SL</th>
+        <th class="py-2 px-1.5 xl:px-2.5 text-left whitespace-nowrap">Order</th>
+        <th class="py-2 px-1.5 xl:px-2.5 text-left whitespace-nowrap">Kho</th>
+        <th class="py-2 px-1.5 xl:px-2.5 text-left whitespace-nowrap">Tracking</th>
         ${!isViet ? `
-          <th class="py-2.5 px-3 text-left whitespace-nowrap">Tạo đơn</th>
-          <th class="py-2.5 px-3 text-left whitespace-nowrap">Tình trạng</th>
+          <th class="py-2 px-1.5 xl:px-2.5 text-left whitespace-nowrap">Tạo đơn</th>
+          <th class="py-2 px-1.5 xl:px-2.5 text-left whitespace-nowrap">Tình trạng</th>
         ` : `
-          <th class="py-2.5 px-3 text-left whitespace-nowrap text-teal-700 dark:text-teal-300 font-bold">Kg</th>
-          <th class="py-2.5 px-3 text-left whitespace-nowrap text-teal-700 dark:text-teal-300 font-bold">Cước (VND)</th>
-          <th class="py-2.5 px-3 text-left whitespace-nowrap">Tình trạng</th>
+          <th class="py-2 px-1.5 xl:px-2.5 text-left whitespace-nowrap text-teal-700 dark:text-teal-300 font-bold">Kg</th>
+          <th class="py-2 px-1.5 xl:px-2.5 text-left whitespace-nowrap text-teal-700 dark:text-teal-300 font-bold">Cước</th>
+          <th class="py-2 px-1.5 xl:px-2.5 text-left whitespace-nowrap">Tình trạng</th>
         `}
-        <th class="py-2.5 px-3 text-left whitespace-nowrap">Giá USD ($)</th>
-        <th class="py-2.5 px-3 text-left whitespace-nowrap">Tỉ giá</th>
-        <th class="py-2.5 px-4 text-left whitespace-nowrap font-bold">Tổng giá VND</th>
-        <th class="py-2.5 px-3 text-left w-20">Thao tác</th>
+        <th class="py-2 px-1.5 xl:px-2.5 text-right whitespace-nowrap">USD</th>
+        <th class="py-2 px-1.5 xl:px-2.5 text-right whitespace-nowrap">Tỉ giá</th>
+        <th class="py-2 px-1.5 xl:px-2.5 text-right whitespace-nowrap font-bold">Tổng VND</th>
+        ${currentRole === 'ADMIN' ? `<th class="py-2 px-1.5 xl:px-2.5 text-center whitespace-nowrap w-14">Sửa/Xóa</th>` : ''}
       `;
     }
 
@@ -2449,7 +2453,9 @@
       const deliveredCollapseIcon = document.getElementById('deliveredCollapseIcon');
       const deliveredCollapseBtnText = document.getElementById('deliveredCollapseBtnText');
 
+      const mobileContainer = document.getElementById('ordersMobileCardList');
       tbody.innerHTML = '';
+      if (mobileContainer) mobileContainer.innerHTML = '';
       tableCountBadge.textContent = `${list.length} đơn`;
       tableSummaryText.textContent = `Hiển thị ${list.length} trên tổng số ${orders.length} đơn trong hệ thống`;
 
@@ -2513,72 +2519,73 @@
         
         tr.innerHTML = `
           <!-- 1. STT -->
-          <td class="py-3 px-3 text-left align-middle text-slate-400 text-xs font-medium">
+          <td class="py-2 px-1.5 xl:px-2.5 text-center align-middle text-slate-400 text-[11px] font-medium whitespace-nowrap">
             ${index + 1}
           </td>
 
           <!-- 2. Ngày tháng -->
-          <td class="py-3 px-3 text-left align-middle text-xs text-slate-600 dark:text-slate-300 whitespace-nowrap">
-            <span class="px-2 py-1 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-medium">
+          <td class="py-2 px-1.5 xl:px-2.5 text-left align-middle text-[11px] text-slate-600 dark:text-slate-300 whitespace-nowrap">
+            <span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-medium">
               ${order.date ? formatDateVi(order.date) : '—'}
             </span>
           </td>
 
-          <!-- 3. Tên sản phẩm (SP) -->
-          <td class="py-3 px-4 text-left align-middle min-w-[340px] max-w-md">
-            <div class="font-semibold text-slate-900 dark:text-slate-100 leading-snug">
-              ${escapeHtml(order.product)}
-            </div>
+          <!-- 3. Tên sản phẩm (SP) (Bấm vào tên để mở Link SP) -->
+          <td class="py-2 px-1.5 xl:px-2.5 text-left align-middle whitespace-nowrap">
+            ${order.url ? (() => {
+              const safeHref = /^https?:\/\//i.test(order.url.trim()) ? order.url.trim() : ('https://' + order.url.trim());
+              return `
+                <div class="flex items-start gap-1.5 group/link">
+                  <a href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer" title="Mở link sản phẩm: ${escapeHtml(safeHref)}" class="font-semibold text-indigo-700 dark:text-indigo-300 hover:text-indigo-600 dark:hover:text-indigo-200 hover:underline leading-snug inline-flex items-center gap-1 whitespace-nowrap">
+                    <span>${escapeHtml(order.product)}</span>
+                    <i data-lucide="external-link" class="w-3 h-3 opacity-60 group-hover/link:opacity-100 flex-shrink-0 inline"></i>
+                  </a>
+                  <button onclick="copyTracking('${escapeHtml(safeHref)}')" title="Sao chép link sản phẩm" class="flex-shrink-0 p-0.5 rounded text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition mt-0.5">
+                    <i data-lucide="copy" class="w-3 h-3"></i>
+                  </button>
+                </div>
+              `;
+            })() : `
+              <div class="font-semibold text-slate-900 dark:text-slate-100 leading-snug whitespace-nowrap" title="${escapeHtml(order.product)}">
+                ${escapeHtml(order.product)}
+              </div>
+            `}
             ${order.isViet ? `<span class="inline-block mt-1 text-[10px] bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 px-1.5 py-0.2 rounded font-semibold border border-teal-200/50 dark:border-teal-800/50">List Việt Mua</span>` : ''}
           </td>
 
           <!-- 4. Số lượng -->
-          <td class="py-3 px-3 text-left align-middle text-xs font-semibold text-indigo-700 dark:text-indigo-300 whitespace-nowrap">
+          <td class="py-2 px-1.5 xl:px-2.5 text-left align-middle text-[11px] font-semibold text-indigo-700 dark:text-indigo-300 whitespace-nowrap">
             <span class="px-2 py-0.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800">
               ${escapeHtml(String(order.quantity || '1'))}
             </span>
           </td>
 
           <!-- 5. Order -->
-          <td class="py-3 px-3 text-left align-middle text-xs text-slate-600 dark:text-slate-300 min-w-[140px] sm:min-w-[160px]">
+          <td class="py-2 px-1.5 xl:px-2.5 text-left align-middle text-[11px] text-slate-600 dark:text-slate-300 whitespace-nowrap">
             ${order.orderCode ? `<span class="bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded font-medium inline-block font-mono tracking-tight" title="${escapeHtml(order.orderCode)}">${escapeHtml(order.orderCode)}</span>` : '<span class="text-slate-400 italic">Chưa có</span>'}
           </td>
 
-          <!-- 6. Link SP -->
-          <td class="py-3 px-3 text-left align-middle min-w-[200px] sm:min-w-[230px] max-w-[280px]">
-            ${order.url ? `
-              <div class="flex items-center gap-1.5 justify-start">
-                <a href="${escapeHtml(order.url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(order.url)}" class="text-xs text-indigo-600 dark:text-indigo-400 hover:underline truncate block leading-tight flex-1">
-                  ${escapeHtml(order.url)}
-                </a>
-                <button onclick="copyTracking('${order.url}')" title="Sao chép link sản phẩm" class="flex-shrink-0 p-1 rounded text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                </button>
-              </div>
-            ` : `<span class="text-slate-300 dark:text-slate-600 text-xs italic">Không có link</span>`}
-          </td>
-
           <!-- 7. Kho -->
-          <td class="py-3 px-3 text-left align-middle text-xs font-medium text-slate-600 dark:text-slate-300 whitespace-nowrap">
+          <td class="py-2 px-1.5 xl:px-2.5 text-left align-middle text-[11px] font-medium text-slate-600 dark:text-slate-300 whitespace-nowrap">
             <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
               ${escapeHtml(order.warehouse || 'Kho 8324')}
             </span>
           </td>
 
           <!-- 8. Tracking -->
-          <td class="py-2.5 px-3 text-left align-middle min-w-[210px]">
-            <div class="flex flex-col gap-1.5 w-full items-start">
+          <td class="py-2 px-1.5 xl:px-2.5 text-left align-middle whitespace-nowrap">
+            <div class="flex flex-col gap-1 items-start">
               ${trackingsArr.length > 0 ? `
-                <div class="flex flex-col gap-1.5 w-full">
+                <div class="flex flex-col gap-1 w-full">
                   ${trackingsArr.map((trk, tIdx) => `
-                    <div class="flex items-center justify-between gap-1.5 bg-slate-100 dark:bg-slate-800 px-2 py-1 h-[28px] rounded-lg border border-slate-200 dark:border-slate-700 w-full group/trk">
-                      <div class="flex items-center gap-1.5 overflow-hidden">
-                        ${trackingsArr.length > 1 ? `<span class="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 select-none">#${tIdx + 1}</span>` : ''}
-                        <span class="font-medium text-xs text-slate-800 dark:text-slate-200 select-all break-all tracking-wide" title="${escapeHtml(trk)}">
+                    <div class="flex items-center justify-between gap-1.5 bg-slate-100 dark:bg-slate-800 px-2 py-1 min-h-[26px] rounded-lg border border-slate-200 dark:border-slate-700 w-full group/trk whitespace-nowrap">
+                      <div class="flex items-center gap-1">
+                        <span class="font-mono font-medium text-[11px] text-slate-800 dark:text-slate-200 select-all whitespace-nowrap tracking-normal" title="${escapeHtml(trk)}">
                           ${escapeHtml(trk)}
                         </span>
                       </div>
                       <div class="flex items-center gap-1 flex-shrink-0">
+                        ${trackingsArr.length > 1 ? `<span class="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 select-none">#${tIdx + 1}</span>` : ''}
                         <button onclick="copyTracking('${trk}')" title="Sao chép tracking" class="text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition p-0.5 rounded hover:bg-white dark:hover:bg-slate-700">
                           <i data-lucide="copy" class="w-3.5 h-3.5"></i>
                         </button>
@@ -2611,7 +2618,7 @@
 
           <!-- 9. Cột Tạo đơn -->
           ${!isVietTab ? `
-            <td class="py-2.5 px-3 text-left align-middle whitespace-nowrap">
+            <td class="py-2 px-1.5 xl:px-2.5 text-left align-middle whitespace-nowrap">
               <div class="flex flex-col gap-1.5 items-start justify-center">
                 ${createdStatuses.map((isCr, cIdx) => `
                   <button 
@@ -2625,7 +2632,6 @@
                   >
                     <i data-lucide="${isCr ? 'check-circle-2' : 'circle-dashed'}" class="w-3.5 h-3.5 ${isCr ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'}"></i>
                     <span>${isCr ? 'Đã tạo đơn' : 'Chưa tạo đơn'}</span>
-                    ${trackingsArr.length > 1 ? `<span class="text-[10px] opacity-75 font-mono">#${cIdx + 1}</span>` : ''}
                   </button>
                 `).join('')}
               </div>
@@ -2642,33 +2648,34 @@
           `}
 
           <!-- 10. Cột Tình trạng -->
-          <td class="py-2.5 px-3 text-left align-middle whitespace-nowrap">
+          <td class="py-2 px-1.5 xl:px-2.5 text-left align-middle whitespace-nowrap">
             <div class="flex flex-col gap-1.5 items-start justify-center">
               ${statusesArr.map((st, sIdx) => {
                 const sDate = statusDatesArr[sIdx] || (sIdx === 0 ? order.statusDate : '');
                 return `
-                  <div class="flex items-center gap-1.5 h-[28px] justify-start">
-                    ${currentRole === 'ADMIN' ? `
-                      <div class="relative inline-block">
-                        <select 
-                          onchange="updateOrderSubStatusDirect('${order.id}', ${sIdx}, this.value)"
-                          class="badge ${getBadgeClass(st)} pr-5 py-1 text-xs font-bold appearance-none cursor-pointer outline-none focus:ring-2 focus:ring-indigo-500 transition shadow-sm"
-                        >
-                          <option value="Chờ tracking" ${st === 'Chờ tracking' ? 'selected' : ''} class="bg-white text-slate-800 dark:bg-slate-900 dark:text-slate-100">Chờ tracking</option>
-                          <option value="Đã có tracking" ${st === 'Đã có tracking' ? 'selected' : ''} class="bg-white text-slate-800 dark:bg-slate-900 dark:text-slate-100">Đã có tracking</option>
-                          <option value="US đã nhận" ${st === 'US đã nhận' ? 'selected' : ''} class="bg-white text-slate-800 dark:bg-slate-900 dark:text-slate-100">US đã nhận</option>
-                          <option value="Đã giao" ${st === 'Đã giao' ? 'selected' : ''} class="bg-white text-slate-800 dark:bg-slate-900 dark:text-slate-100">Đã giao</option>
-                        </select>
-                        <i data-lucide="chevron-down" class="w-3 h-3 absolute right-1 top-1/2 -translate-y-1/2 pointer-events-none opacity-60"></i>
-                      </div>
-                    ` : `
-                      <span class="badge ${getBadgeClass(st)} py-1 text-xs font-bold shadow-sm">
-                        ${st}
-                      </span>
-                    `}
-                    ${trackingsArr.length > 1 ? `<span class="text-[10px] text-indigo-600 dark:text-indigo-400 font-mono font-bold">#${sIdx + 1}</span>` : ''}
+                  <div class="flex flex-col items-start justify-center gap-0.5">
+                    <div class="flex items-center gap-1">
+                      ${currentRole === 'ADMIN' ? `
+                        <div class="relative inline-block">
+                          <select 
+                            onchange="updateOrderSubStatusDirect('${order.id}', ${sIdx}, this.value)"
+                            class="badge ${getBadgeClass(st)} pr-4 py-0.5 text-[11px] font-bold appearance-none cursor-pointer outline-none focus:ring-2 focus:ring-indigo-500 transition shadow-sm"
+                          >
+                            <option value="Chờ tracking" ${st === 'Chờ tracking' ? 'selected' : ''} class="bg-white text-slate-800 dark:bg-slate-900 dark:text-slate-100">Chờ tracking</option>
+                            <option value="Đã có tracking" ${st === 'Đã có tracking' ? 'selected' : ''} class="bg-white text-slate-800 dark:bg-slate-900 dark:text-slate-100">Đã có tracking</option>
+                            <option value="US đã nhận" ${st === 'US đã nhận' ? 'selected' : ''} class="bg-white text-slate-800 dark:bg-slate-900 dark:text-slate-100">US đã nhận</option>
+                            <option value="Đã giao" ${st === 'Đã giao' ? 'selected' : ''} class="bg-white text-slate-800 dark:bg-slate-900 dark:text-slate-100">Đã giao</option>
+                          </select>
+                          <i data-lucide="chevron-down" class="w-2.5 h-2.5 absolute right-1 top-1/2 -translate-y-1/2 pointer-events-none opacity-60"></i>
+                        </div>
+                      ` : `
+                        <span class="badge ${getBadgeClass(st)} py-0.5 text-[11px] font-bold shadow-sm">
+                          ${st}
+                        </span>
+                      `}
+                    </div>
                     ${(st !== 'Chờ tracking' && sDate) ? `
-                      <span class="text-[10px] text-slate-400 font-medium" title="Ngày: ${sDate}">
+                      <span class="text-[9px] leading-none text-slate-400 dark:text-slate-500 font-medium pl-1" title="Ngày: ${sDate}">
                         ${formatDateVi(sDate)}
                       </span>
                     ` : ''}
@@ -2679,17 +2686,17 @@
           </td>
 
           <!-- 11. Giá USD ($) -->
-          <td class="py-3 px-4 text-left align-middle font-bold text-slate-900 dark:text-white">
+          <td class="py-2 px-1.5 xl:px-2.5 text-right align-middle font-bold text-slate-900 dark:text-white whitespace-nowrap">
             ${formatUSD(order.priceUSD)}
           </td>
 
           <!-- 12. Tỉ giá -->
-          <td class="py-3 px-3 text-left align-middle text-xs text-slate-600 dark:text-slate-400 font-medium">
+          <td class="py-2 px-1.5 xl:px-2.5 text-right align-middle text-[11px] text-slate-600 dark:text-slate-400 font-medium whitespace-nowrap">
             ${order.rate ? Number(order.rate).toLocaleString('vi-VN') : '—'}
           </td>
 
           <!-- 13. Tổng giá VND -->
-          <td class="py-3 px-4 text-left align-middle">
+          <td class="py-2 px-1.5 xl:px-2.5 text-right align-middle whitespace-nowrap">
             <div class="font-extrabold text-indigo-600 dark:text-indigo-400">
               ${formatVND(totalVND)}
             </div>
@@ -2700,10 +2707,10 @@
             ` : ''}
           </td>
 
-          <!-- 14. Thao tác -->
-          <td class="py-3 px-3 text-left align-middle">
-            ${currentRole === 'ADMIN' ? `
-              <div class="flex items-center justify-start space-x-1">
+          <!-- 14. Thao tác (Ẩn hoàn toàn ở chế độ Khách) -->
+          ${currentRole === 'ADMIN' ? `
+            <td class="py-2 px-1.5 xl:px-2.5 text-center align-middle whitespace-nowrap">
+              <div class="flex items-center justify-center space-x-1">
                 <button onclick="editOrder('${order.id}')" title="Sửa đơn" class="p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
                   <i data-lucide="edit" class="w-3.5 h-3.5"></i>
                 </button>
@@ -2711,22 +2718,138 @@
                   <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                 </button>
               </div>
-            ` : `
-              <span class="text-slate-300 dark:text-slate-600 text-xs italic">Chỉ xem</span>
-            `}
-          </td>
+            </td>
+          ` : ''}
         `;
         return tr;
       };
 
-      // 1. Render các đơn đang hoạt động (Chờ tracking, Đã có tracking, US đã nhận)
+      const renderMobileCard = (order, index, isDeliveredItem = false) => {
+        const totalVND = calculateTotalVND(order);
+        const trackingsArr = getOrderTrackings(order);
+        const createdStatuses = getOrderCreatedStatuses(order, trackingsArr);
+        const statusesArr = getOrderStatuses(order, trackingsArr);
+        const statusDatesArr = getOrderStatusDates(order, trackingsArr);
+        const getBadgeClass = (st) => {
+          if (st === 'Đã giao') return "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800";
+          if (st === 'US đã nhận') return "bg-blue-100 text-blue-800 dark:bg-blue-950/60 dark:text-blue-300 border border-blue-200 dark:border-blue-800";
+          if (st === 'Đã có tracking') return "bg-indigo-100 text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800";
+          return "bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200 dark:border-amber-800";
+        };
+        const safeHref = order.url ? (/^https?:\/\//i.test(order.url.trim()) ? order.url.trim() : ('https://' + order.url.trim())) : '';
+
+        const card = document.createElement('div');
+        card.className = `p-3.5 space-y-2.5 ${isDeliveredItem ? 'bg-emerald-50/20 dark:bg-emerald-950/10' : ''}`;
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 text-[11px] text-slate-500">
+              <span class="font-bold text-slate-400">#${index + 1}</span>
+              <span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-medium">${order.date ? formatDateVi(order.date) : '—'}</span>
+              <span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-medium">${escapeHtml(order.warehouse || 'Kho 8324')}</span>
+            </div>
+            ${currentRole === 'ADMIN' ? `
+              <div class="flex items-center gap-1">
+                <button onclick="editOrder('${order.id}')" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-indigo-600"><i data-lucide="edit" class="w-3.5 h-3.5"></i></button>
+                <button onclick="deleteOrder('${order.id}')" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-rose-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+              </div>
+            ` : ''}
+          </div>
+
+          <div>
+            ${safeHref ? `
+              <div class="flex items-start gap-1.5">
+                <a href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer" class="font-bold text-sm text-indigo-700 dark:text-indigo-300 hover:underline leading-snug inline-flex items-center gap-1">
+                  <span>${escapeHtml(order.product)}</span>
+                  <i data-lucide="external-link" class="w-3 h-3 opacity-70 flex-shrink-0 inline"></i>
+                </a>
+                <button onclick="copyTracking('${escapeHtml(safeHref)}')" class="p-1 rounded text-slate-400 hover:text-indigo-600 flex-shrink-0"><i data-lucide="copy" class="w-3 h-3"></i></button>
+              </div>
+            ` : `<div class="font-bold text-sm text-slate-900 dark:text-white leading-snug">${escapeHtml(order.product)}</div>`}
+            <div class="flex flex-wrap items-center gap-1.5 mt-1.5 text-[11px]">
+              <span class="px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-bold border border-indigo-200/60 dark:border-indigo-800">SL: ${escapeHtml(String(order.quantity || '1'))}</span>
+              ${order.orderCode ? `<span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 font-mono text-slate-600 dark:text-slate-300">Order: ${escapeHtml(order.orderCode)}</span>` : ''}
+            </div>
+          </div>
+
+          <!-- Trackings & Status -->
+          <div class="space-y-1.5">
+            ${trackingsArr.length > 0 ? trackingsArr.map((trk, tIdx) => {
+              const st = statusesArr[tIdx] || 'Đã có tracking';
+              const isCr = createdStatuses[tIdx];
+              return `
+                <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 space-y-1.5">
+                  <div class="flex items-center justify-between gap-1.5">
+                    <span class="font-mono text-xs font-semibold text-slate-800 dark:text-slate-200 break-all">${trackingsArr.length > 1 ? `#${tIdx + 1} ` : ''}${escapeHtml(trk)}</span>
+                    <div class="flex items-center gap-1 flex-shrink-0">
+                      <button onclick="copyTracking('${trk}')" class="p-1 text-slate-400 hover:text-indigo-600"><i data-lucide="copy" class="w-3.5 h-3.5"></i></button>
+                      ${currentRole === 'ADMIN' ? `
+                        <button onclick="removeTrackingFromOrder('${order.id}', ${tIdx})" class="p-1 text-slate-400 hover:text-rose-600"><i data-lucide="x" class="w-3 h-3"></i></button>
+                        ${tIdx === 0 ? `<button onclick="openQuickAddTrackingModal('${order.id}')" class="p-1 rounded bg-indigo-50 text-indigo-600"><i data-lucide="plus" class="w-3 h-3"></i></button>` : ''}
+                      ` : ''}
+                    </div>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-1.5">
+                    ${!isVietTab ? `
+                      <button ${currentRole === 'ADMIN' ? `onclick="toggleOrderCreatedStatus('${order.id}', ${tIdx})"` : 'disabled'} class="px-2 py-0.5 rounded-lg text-[11px] font-bold border ${isCr ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300' : 'bg-white dark:bg-slate-900 text-slate-500 border-slate-200 dark:border-slate-700'}">
+                        ${isCr ? '✓ Đã tạo đơn' : 'Chưa tạo đơn'}
+                      </button>
+                    ` : ''}
+                    ${currentRole === 'ADMIN' ? `
+                      <select onchange="updateOrderSubStatusDirect('${order.id}', ${tIdx}, this.value)" class="badge ${getBadgeClass(st)} text-[11px] font-bold outline-none">
+                        <option value="Chờ tracking" ${st === 'Chờ tracking' ? 'selected' : ''}>Chờ tracking</option>
+                        <option value="Đã có tracking" ${st === 'Đã có tracking' ? 'selected' : ''}>Đã có tracking</option>
+                        <option value="US đã nhận" ${st === 'US đã nhận' ? 'selected' : ''}>US đã nhận</option>
+                        <option value="Đã giao" ${st === 'Đã giao' ? 'selected' : ''}>Đã giao</option>
+                      </select>
+                    ` : `<span class="badge ${getBadgeClass(st)} text-[11px] font-bold">${st}</span>`}
+                  </div>
+                </div>
+              `;
+            }).join('') : `
+              <div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-dashed border-slate-200 dark:border-slate-700 text-xs">
+                <div class="flex items-center gap-2">
+                  ${!isVietTab ? `
+                    <button ${currentRole === 'ADMIN' ? `onclick="toggleOrderCreatedStatus('${order.id}', 0)"` : 'disabled'} class="px-2 py-0.5 rounded-lg text-[11px] font-bold border ${createdStatuses[0] ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-white dark:bg-slate-900 text-slate-500 border-slate-200'}">
+                      ${createdStatuses[0] ? '✓ Đã tạo đơn' : 'Chưa tạo đơn'}
+                    </button>
+                  ` : ''}
+                  ${currentRole === 'ADMIN' ? `
+                    <select onchange="updateOrderSubStatusDirect('${order.id}', 0, this.value)" class="badge ${getBadgeClass(statusesArr[0])} text-[11px] font-bold outline-none">
+                      <option value="Chờ tracking" ${statusesArr[0] === 'Chờ tracking' ? 'selected' : ''}>Chờ tracking</option>
+                      <option value="Đã có tracking" ${statusesArr[0] === 'Đã có tracking' ? 'selected' : ''}>Đã có tracking</option>
+                      <option value="US đã nhận" ${statusesArr[0] === 'US đã nhận' ? 'selected' : ''}>US đã nhận</option>
+                      <option value="Đã giao" ${statusesArr[0] === 'Đã giao' ? 'selected' : ''}>Đã giao</option>
+                    </select>
+                  ` : `<span class="badge ${getBadgeClass(statusesArr[0])} text-[11px] font-bold">${statusesArr[0]}</span>`}
+                </div>
+                ${currentRole === 'ADMIN' ? `<button onclick="openQuickAddTrackingModal('${order.id}')" class="px-2 py-0.5 rounded-lg bg-indigo-50 text-indigo-600 text-[11px] font-bold">+ Tracking</button>` : ''}
+              </div>
+            `}
+          </div>
+
+          <!-- Price bar -->
+          <div class="flex items-center justify-between pt-1.5 border-t border-slate-100 dark:border-slate-800 text-xs">
+            <div class="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+              <span class="font-bold text-slate-900 dark:text-white">${formatUSD(order.priceUSD)}</span>
+              <span>× ${order.rate ? Number(order.rate).toLocaleString('vi-VN') : '—'}</span>
+              ${order.isViet && order.weightKg !== undefined && order.weightKg !== '' ? `<span class="text-teal-600 font-semibold">• ${Number(order.weightKg)}kg</span>` : ''}
+            </div>
+            <div class="font-extrabold text-sm text-indigo-600 dark:text-indigo-400">
+              ${formatVND(totalVND)}
+            </div>
+          </div>
+        `;
+        return card;
+      };
+
+      // 1. Render các đơn đang hoạt động
       activeOrders.forEach((order, index) => {
         tbody.appendChild(renderRow(order, index, false));
+        if (mobileContainer) mobileContainer.appendChild(renderMobileCard(order, index, false));
       });
 
-      // 2. Render nhóm đơn Đã giao (kèm thanh tiêu đề có nút bấm Thu gọn / Mở rộng)
+      // 2. Render nhóm đơn Đã giao
       if (deliveredOrders.length > 0) {
-        // Dòng phân cách & nút Thu gọn/Mở rộng
         const groupHeaderTr = document.createElement('tr');
         groupHeaderTr.className = "bg-emerald-50/70 dark:bg-emerald-950/30 border-y border-emerald-200/80 dark:border-emerald-800/60 cursor-pointer select-none transition-colors hover:bg-emerald-100/70 dark:hover:bg-emerald-900/40";
         groupHeaderTr.onclick = toggleDeliveredCollapse;
@@ -2756,11 +2879,25 @@
         `;
         tbody.appendChild(groupHeaderTr);
 
-        // Chỉ hiển thị các hàng Đã giao nếu KHÔNG ở trạng thái thu gọn
+        if (mobileContainer) {
+          const mGroup = document.createElement('div');
+          mGroup.className = "bg-emerald-50/80 dark:bg-emerald-950/30 px-3.5 py-2.5 flex items-center justify-between cursor-pointer select-none";
+          mGroup.onclick = toggleDeliveredCollapse;
+          mGroup.innerHTML = `
+            <div class="flex items-center gap-2">
+              <span class="w-5 h-5 rounded-lg bg-emerald-600 text-white flex items-center justify-center"><i data-lucide="check" class="w-3.5 h-3.5"></i></span>
+              <span class="font-extrabold text-xs text-emerald-900 dark:text-emerald-200">ĐÃ GIAO (${deliveredOrders.length} ĐƠN)</span>
+            </div>
+            <span class="text-[11px] font-bold text-emerald-700 dark:text-emerald-300">${isDeliveredCollapsed ? 'Mở rộng ▸' : 'Thu gọn ▾'}</span>
+          `;
+          mobileContainer.appendChild(mGroup);
+        }
+
         if (!isDeliveredCollapsed) {
           deliveredOrders.forEach((order, dIdx) => {
             const rowIndex = activeOrders.length + dIdx;
             tbody.appendChild(renderRow(order, rowIndex, true));
+            if (mobileContainer) mobileContainer.appendChild(renderMobileCard(order, rowIndex, true));
           });
         }
       }
@@ -2804,7 +2941,11 @@
     function renderDebtLedger() {
       const typeFilter = document.getElementById('debtTypeFilter')?.value || 'ALL';
       const tbody = document.getElementById('debtLedgerTableBody');
+      const debtActionTh = document.getElementById('debtActionColHeader');
+      if (debtActionTh) debtActionTh.classList.toggle('hidden', currentRole !== 'ADMIN');
+      const mobileDebtList = document.getElementById('debtMobileCardList');
       tbody.innerHTML = '';
+      if (mobileDebtList) mobileDebtList.innerHTML = '';
 
       // 1. Lịch sử Lên đơn mới (lưu riêng, không bị đè khi sửa/xóa)
       const orderHistEvents = orderHistory.map(h => ({
@@ -2909,9 +3050,33 @@
           <td class="py-2.5 px-4 text-right align-middle font-bold ${row.type === 'REFUND' ? 'text-sky-600 dark:text-sky-400' : 'text-emerald-600 dark:text-emerald-400'} whitespace-nowrap">
             ${row.paid > 0 ? ('+ ' + formatVND(row.paid)) : '—'}
           </td>
-          <td class="py-2.5 px-3 text-center align-middle">${deleteBtn}</td>
+          ${currentRole === 'ADMIN' ? `<td class="py-2.5 px-3 text-center align-middle">${deleteBtn}</td>` : ''}
         `;
         tbody.appendChild(tr);
+
+        if (mobileDebtList) {
+          const mCard = document.createElement('div');
+          mCard.className = "p-3.5 space-y-2";
+          const amountHtml = row.incurred > 0
+            ? `<span class="font-extrabold text-sm text-rose-600 dark:text-rose-400">- ${formatVND(row.incurred)}</span>`
+            : `<span class="font-extrabold text-sm ${row.type === 'REFUND' ? 'text-sky-600 dark:text-sky-400' : 'text-emerald-600 dark:text-emerald-400'}">+ ${formatVND(row.paid)}</span>`;
+          mCard.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] font-bold text-slate-400">#${idx + 1}</span>
+                <span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">${formatDateVi(row.date)}</span>
+                ${typeBadge}
+              </div>
+              ${deleteBtn}
+            </div>
+            <div class="text-xs font-semibold text-slate-800 dark:text-slate-200 leading-snug">${escapeHtml(row.description)}</div>
+            <div class="flex items-center justify-between pt-1">
+              <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold text-slate-600 dark:text-slate-300">${escapeHtml(row.reference)}</span>
+              ${amountHtml}
+            </div>
+          `;
+          mobileDebtList.appendChild(mCard);
+        }
       });
 
       safeCreateIcons();
