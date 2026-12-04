@@ -140,22 +140,12 @@
           <span id="exportBtnText">CSV</span>
         </button>
 
-        <!-- Nút Backup & Nút Khôi Phục Dữ Liệu An Toàn -->
-        <button id="backupHeaderBtn" onclick="exportDataBackupJSON()" title="Tải file sao lưu dữ liệu toàn hệ thống (.json)" class="hidden lg:inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-indigo-600 transition cursor-pointer">
-          <i data-lucide="download" class="w-3 h-3 text-indigo-500"></i>
-          <span>Sao lưu</span>
+        <!-- Nút Quản Lý Auto Backup JSON & Khôi Phục -->
+        <button id="codeBackupHeaderBtn" onclick="openCodeBackupModal()" title="Tự động sao lưu JSON mỗi 12h, Tải file & Khôi phục" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/50 transition cursor-pointer">
+          <span id="headerAutoBackupDot" class="w-1.5 h-1.5 rounded-full bg-emerald-500 flex-shrink-0"></span>
+          <i data-lucide="history" class="w-3 h-3 text-blue-600 dark:text-blue-400"></i>
+          <span class="hidden sm:inline">Backup</span>
         </button>
-
-        <button id="restoreHeaderBtn" onclick="triggerImportBackupFile()" title="Chọn file .json từ máy để khôi phục toàn bộ đơn hàng và sổ nợ" class="hidden lg:inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 transition cursor-pointer">
-          <i data-lucide="upload" class="w-3 h-3 text-indigo-600 dark:text-indigo-400"></i>
-          <span>Khôi phục</span>
-        </button>
-
-        <button id="codeBackupHeaderBtn" onclick="openCodeBackupModal()" title="Xem kho Backup tự động theo từng thao tác & Khôi phục bằng Mã" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-300 hover:bg-amber-100 transition cursor-pointer">
-          <i data-lucide="history" class="w-3 h-3 text-amber-600 dark:text-amber-400"></i>
-          <span class="hidden sm:inline">Mã Backup</span>
-        </button>
-        <input type="file" id="backupFileInput" accept=".json" class="hidden" onchange="handleImportBackupFile(event)">
       </div>
 
     </div>
@@ -924,84 +914,6 @@
     </div>
   </div>
 
-  <!-- MODAL XÁC NHẬN KHÔI PHỤC TOÀN BỘ HỆ THỐNG (FULL RESTORE MODAL) -->
-  <div id="restorePreviewModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl w-full max-w-md overflow-hidden transform transition-all">
-      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800 bg-gradient-to-r from-indigo-50/70 via-blue-50/50 to-white dark:from-indigo-950/40 dark:to-slate-900">
-        <div class="flex items-center space-x-2.5">
-          <div class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-md shadow-indigo-600/30">
-            <i data-lucide="upload-cloud" class="w-4 h-4"></i>
-          </div>
-          <div>
-            <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Khôi Phục Dữ Liệu Hệ Thống</h3>
-            <p class="text-[10px] sm:text-xs text-slate-500">Kiểm tra thông tin bản sao lưu trước khi nạp</p>
-          </div>
-        </div>
-        <button onclick="closeRestorePreviewModal()" class="p-1 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-
-      <div class="p-5 space-y-4">
-        <!-- Thống kê chi tiết từ file backup -->
-        <div class="p-3.5 rounded-2xl bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/60 space-y-2 text-xs">
-          <div class="font-bold text-indigo-950 dark:text-indigo-200 flex items-center justify-between">
-            <span>Thời điểm tạo bản sao lưu:</span>
-            <span id="restoreBackupTime" class="font-mono text-indigo-600 dark:text-indigo-400 font-semibold">—</span>
-          </div>
-          <div class="grid grid-cols-2 gap-2 pt-1 text-slate-600 dark:text-slate-300">
-            <div class="p-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700">
-              <span class="block text-[10px] text-slate-400">Đơn hàng (Orders):</span>
-              <span id="restoreOrdersCount" class="font-bold text-slate-900 dark:text-white text-sm">0 đơn</span>
-            </div>
-            <div class="p-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700">
-              <span class="block text-[10px] text-slate-400">Lịch sử nạp tiền:</span>
-              <span id="restorePaymentsCount" class="font-bold text-emerald-600 dark:text-emerald-400 text-sm">0 lần</span>
-            </div>
-            <div class="p-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700">
-              <span class="block text-[10px] text-slate-400">Nợ phát sinh thủ công:</span>
-              <span id="restoreDebtsCount" class="font-bold text-rose-600 dark:text-rose-400 text-sm">0 khoản</span>
-            </div>
-            <div class="p-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700">
-              <span class="block text-[10px] text-slate-400">SĐT Khách truy cập:</span>
-              <span id="restorePhonesCount" class="font-bold text-amber-600 dark:text-amber-400 text-sm">0 số</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Tùy chọn chế độ nạp -->
-        <div class="space-y-2">
-          <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Chọn chế độ khôi phục:</label>
-          <div class="grid grid-cols-2 gap-2">
-            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 cursor-pointer text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50/50 dark:has-[:checked]:bg-indigo-950/40 has-[:checked]:text-indigo-700 dark:has-[:checked]:text-indigo-300">
-              <input type="radio" name="restoreMode" value="OVERWRITE" class="hidden" checked>
-              <i data-lucide="refresh-cw" class="w-3.5 h-3.5 flex-shrink-0 text-indigo-600"></i>
-              <span>Ghi đè sạch (Khuyên dùng)</span>
-            </label>
-            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 cursor-pointer text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 has-[:checked]:border-teal-500 has-[:checked]:bg-teal-50/50 dark:has-[:checked]:bg-teal-950/40 has-[:checked]:text-teal-700 dark:has-[:checked]:text-teal-300">
-              <input type="radio" name="restoreMode" value="MERGE" class="hidden">
-              <i data-lucide="plus-circle" class="w-3.5 h-3.5 flex-shrink-0 text-teal-600"></i>
-              <span>Gộp thêm đơn mới</span>
-            </label>
-          </div>
-        </div>
-
-        <p class="text-[11px] text-slate-400 dark:text-slate-500 italic">* Khôi phục toàn bộ danh sách đơn hàng, sổ nợ và phân quyền từ file sao lưu.</p>
-
-        <!-- Nút hành động -->
-        <div class="pt-2 flex items-center justify-end gap-2 border-t border-slate-100 dark:border-slate-800">
-          <button type="button" onclick="closeRestorePreviewModal()" class="px-4 py-2 text-xs font-semibold rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
-            Hủy
-          </button>
-          <button type="button" onclick="confirmExecuteRestore()" class="px-5 py-2 text-xs font-bold rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-600/30 transition flex items-center gap-1.5">
-            <i data-lucide="check-check" class="w-4 h-4"></i>
-            Xác Nhận Khôi Phục
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- MÀN HÌNH ĐĂNG NHẬP SỐ ĐIỆN THOẠI (PHONE LOGIN GATEWAY) -->
   <div id="phoneLoginScreen" class="fixed inset-0 z-[100] hidden bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-950 flex items-center justify-center p-4">
     <div class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl rounded-3xl border border-slate-200/50 dark:border-slate-800 shadow-2xl w-full max-w-md overflow-hidden transform transition-all p-6 sm:p-8 space-y-6">
@@ -1199,56 +1111,149 @@
     </div>
   </div>
 
-  <!-- MODAL KHO BACKUP TỰ ĐỘNG & KHÔI PHỤC BẰNG MÃ (CODE) -->
+  <!-- MODAL TỰ ĐỘNG SAO LƯU JSON, TẢI FILE, KHÔI PHỤC & RESET -->
   <div id="codeBackupModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto">
-    <div class="bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl w-full max-w-3xl max-h-[94vh] flex flex-col overflow-hidden transform transition-all">
-      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800 bg-amber-50/60 dark:bg-amber-950/20 flex-shrink-0">
-        <div class="flex items-center space-x-3">
-          <div class="w-9 h-9 rounded-2xl bg-amber-500/15 text-amber-600 flex items-center justify-center">
-            <i data-lucide="history" class="w-5 h-5"></i>
+    <div class="bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl w-full max-w-2xl max-h-[94vh] flex flex-col overflow-hidden transform transition-all">
+
+      <div class="p-4 sm:p-6 space-y-4 overflow-y-auto flex-1">
+
+        <!-- CARD 1: TỰ ĐỘNG SAO LƯU JSON VỀ MÁY TÍNH -->
+        <div class="p-4 sm:p-5 rounded-2xl bg-blue-50/40 dark:bg-blue-950/20 border border-blue-200/90 dark:border-blue-900/60 space-y-3.5">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <i data-lucide="history" class="w-4 h-4 text-blue-600 dark:text-blue-400 flex-shrink-0"></i>
+              <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">Tự Động Sao Lưu JSON Về Máy Tính</h3>
+              <span id="autoBackupStatusPill" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                Đang bật (12h)
+              </span>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-400">
+              Tự động đóng gói toàn bộ dữ liệu thành file <span class="font-mono font-bold text-slate-800 dark:text-slate-200">.json</span> và lưu về máy tính theo chu kỳ.
+            </p>
           </div>
+
+          <!-- Toggle Bật Auto -->
           <div>
-            <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Kho Backup Tự Động & Khôi Phục Bằng Mã</h3>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">Mỗi thao tác đều tự tạo 1 bản backup riêng — copy mã hoặc khôi phục lại bất cứ lúc nào</p>
-          </div>
-        </div>
-        <button onclick="closeCodeBackupModal()" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-
-      <div class="p-4 sm:p-5 space-y-4 overflow-y-auto flex-1">
-        <!-- Dán hoặc Copy Mã Khôi Phục -->
-        <div class="p-4 rounded-2xl bg-indigo-50/60 dark:bg-indigo-950/20 border border-indigo-200/80 dark:border-indigo-900/60 space-y-2.5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <label class="text-xs font-bold text-indigo-950 dark:text-indigo-200 flex items-center gap-1.5">
-              <i data-lucide="code-2" class="w-4 h-4 text-indigo-600"></i>
-              Khôi phục nhanh bằng Mã Backup (VLCODE:... hoặc JSON)
+            <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-blue-200/90 dark:border-blue-800/80 shadow-sm cursor-pointer select-none">
+              <input type="checkbox" id="autoBackupEnabledToggle" checked onchange="toggleAutoBackupEnabled(this.checked)" class="w-4 h-4 rounded text-blue-600 focus:ring-blue-500 cursor-pointer accent-blue-600">
+              <span class="text-xs font-bold text-slate-800 dark:text-slate-100">Bật Auto</span>
             </label>
-            <button type="button" onclick="copyCurrentSystemBackupCode()" class="px-3 py-1 rounded-xl text-[11px] font-bold bg-white dark:bg-slate-800 border border-indigo-200 dark:border-indigo-700 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-50 transition flex items-center gap-1.5 shadow-sm">
-              <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy Mã Trạng Thái Hiện Tại
-            </button>
           </div>
-          <textarea id="inputRestoreCode" rows="3" placeholder="Dán mã VLCODE:... hoặc toàn bộ nội dung JSON sao lưu vào đây..." class="w-full px-3 py-2 text-[11px] font-mono rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
-          <div class="flex items-center justify-end gap-2">
-            <button type="button" onclick="restoreFromBackupCode()" class="px-4 py-2 text-xs font-bold rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-600/30 transition flex items-center gap-1.5">
-              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Khôi Phục Bằng Mã Ngay
-            </button>
+
+          <!-- 3 Ô THÔNG TIN CHU KỲ / LẦN GẦN NHẤT / LẦN TIẾP THEO -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div class="p-3 rounded-xl bg-white dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700 space-y-1.5">
+              <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Chu kỳ sao lưu</div>
+              <div class="relative">
+                <select id="autoBackupIntervalSelect" onchange="changeAutoBackupInterval(this.value)" class="w-full pl-2.5 pr-7 py-1.5 text-xs font-bold rounded-lg border border-blue-200 dark:border-slate-600 bg-blue-50/40 dark:bg-slate-900 text-blue-700 dark:text-blue-300 outline-none focus:ring-2 focus:ring-blue-500 appearance-none cursor-pointer">
+                  <option value="1">Mỗi 1 giờ</option>
+                  <option value="3">Mỗi 3 giờ</option>
+                  <option value="6">Mỗi 6 giờ</option>
+                  <option value="12" selected>Mỗi 12 giờ (Mặc định)</option>
+                  <option value="24">Mỗi 24 giờ</option>
+                </select>
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              </div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-white dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700 space-y-1">
+              <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Lần lưu gần nhất</div>
+              <div id="autoBackupLastTime" class="text-xs font-extrabold text-slate-900 dark:text-white font-mono">Chưa lưu lần nào</div>
+              <div id="autoBackupLastFile" class="text-[10px] text-slate-400 font-mono truncate" title="">Chưa có file</div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-white dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700 space-y-1">
+              <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Lần lưu tiếp theo</div>
+              <div id="autoBackupCountdown" class="text-xs font-extrabold text-blue-600 dark:text-blue-400">Còn 12 giờ 00 phút</div>
+              <div id="autoBackupNextTime" class="text-[10px] text-slate-400 font-mono">Đang tính...</div>
+            </div>
+          </div>
+
+          <!-- Nơi lưu & Nút thao tác -->
+          <div class="space-y-2.5 pt-0.5">
+            <div class="flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300">
+              <i data-lucide="folder" class="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 flex-shrink-0"></i>
+              <span>Nơi lưu:</span>
+              <span id="autoBackupFolderLabel" class="font-bold text-slate-900 dark:text-white truncate">Thư mục Tải xuống (Downloads)</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="pickAutoBackupDirectory()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 hover:bg-blue-50 dark:hover:bg-slate-700 transition shadow-sm cursor-pointer">
+                <i data-lucide="folder-plus" class="w-3.5 h-3.5"></i>
+                <span>Chọn thư mục</span>
+              </button>
+              <button type="button" onclick="runManualSaveAndResetTimer()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-600/25 transition cursor-pointer">
+                <i data-lucide="save" class="w-3.5 h-3.5"></i>
+                <span id="autoBackupSaveNowBtnText">Lưu ngay & Reset 12h</span>
+              </button>
+            </div>
           </div>
         </div>
 
-        <!-- Danh sách các mốc Backup tự động theo từng thao tác -->
-        <div class="space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
-              <i data-lucide="layers" class="w-4 h-4 text-amber-600"></i>
-              Các mốc Backup tự động gần nhất (<span id="autoBackupCountBadge">0</span>)
-            </span>
+        <!-- CARD 2: 1. TẢI FILE SAO LƯU ĐẦY ĐỦ (.JSON) -->
+        <div class="p-4 rounded-2xl bg-indigo-50/35 dark:bg-indigo-950/20 border border-indigo-200/90 dark:border-indigo-900/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1 min-w-0">
+            <div class="flex items-center gap-1.5">
+              <i data-lucide="download" class="w-4 h-4 text-indigo-600 dark:text-indigo-400 flex-shrink-0"></i>
+              <h4 class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white">1. Tải File Sao Lưu Đầy Đủ (.JSON)</h4>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-400">
+              Tải về máy tính một file dữ liệu hoàn chỉnh để lưu trữ dự phòng an toàn tuyệt đối.
+            </p>
           </div>
-          <div id="autoBackupListContainer" class="space-y-2 max-h-64 overflow-y-auto pr-1">
-            <!-- Render động -->
-          </div>
+          <button type="button" onclick="downloadFullBackupJsonFile()" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-600/25 transition whitespace-nowrap flex-shrink-0 cursor-pointer">
+            <i data-lucide="save" class="w-3.5 h-3.5"></i>
+            <span>Tải Về Máy</span>
+          </button>
         </div>
+
+        <!-- CARD 3: 2. KHÔI PHỤC TOÀN BỘ HỆ THỐNG TỪ FILE -->
+        <div class="p-4 rounded-2xl bg-emerald-50/45 dark:bg-emerald-950/20 border border-emerald-200/90 dark:border-emerald-900/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1 min-w-0">
+            <div class="flex items-center gap-1.5">
+              <i data-lucide="upload" class="w-4 h-4 text-emerald-600 dark:text-emerald-400 flex-shrink-0"></i>
+              <h4 class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white">2. Khôi Phục Toàn Bộ Hệ Thống Từ File</h4>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-400">
+              Chọn file .JSON đã sao lưu trước đó. Hệ thống sẽ tự động phục hồi và đồng bộ ngay lên Cloud.
+            </p>
+          </div>
+          <button type="button" onclick="triggerJsonRestoreFile()" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/25 transition whitespace-nowrap flex-shrink-0 cursor-pointer">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            <span>Chọn File</span>
+          </button>
+          <input type="file" id="jsonRestoreFileInput" accept=".json" class="hidden" onchange="handleJsonRestoreFile(event)">
+        </div>
+
+        <!-- CARD 4: 3. RESET TOÀN BỘ DỮ LIỆU (XÓA TRẮNG VỀ 0) -->
+        <div class="p-4 rounded-2xl bg-rose-50/45 dark:bg-rose-950/20 border border-rose-200/90 dark:border-rose-900/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1 min-w-0">
+            <div class="flex items-center gap-1.5">
+              <i data-lucide="trash-2" class="w-4 h-4 text-rose-600 dark:text-rose-400 flex-shrink-0"></i>
+              <h4 class="text-xs sm:text-sm font-extrabold text-rose-700 dark:text-rose-400">3. Reset Toàn Bộ Dữ Liệu (Xóa Trắng Về 0)</h4>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-400">
+              Xóa sạch toàn bộ đơn hàng, lịch sử lên đơn, đơn hoàn, nợ phát sinh, nạp tiền, lịch sử hoàn tác trên máy và đồng bộ xóa trắng lên Cloud.
+            </p>
+          </div>
+          <button type="button" onclick="confirmResetAllSystemData()" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white shadow-md shadow-rose-600/25 transition whitespace-nowrap flex-shrink-0 cursor-pointer">
+            <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i>
+            <span>Reset Dữ Liệu</span>
+          </button>
+        </div>
+
+        <!-- GHI CHÚ HOÀN TÁC -->
+        <p class="text-[11px] italic text-slate-500 dark:text-slate-400 leading-relaxed pt-1">
+          * Khi khôi phục từ file, hệ thống sẽ tự động tạo một điểm sao lưu trước đó trong lịch sử hoàn tác, do đó anh hoàn toàn có thể ấn <strong class="font-semibold text-slate-700 dark:text-slate-200">Hoàn tác (Ctrl+Z)</strong> để quay lại nếu chọn nhầm file.
+        </p>
+
+        <!-- FOOTER ĐÓNG -->
+        <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end">
+          <button type="button" onclick="closeCodeBackupModal()" class="px-5 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-900 shadow-sm transition cursor-pointer">
+            Đóng
+          </button>
+        </div>
+
       </div>
     </div>
   </div>
@@ -1471,8 +1476,6 @@
       const redoBtn = document.getElementById('redoActionBtn');
       const realtimeBtn = document.getElementById('realtimeStatusBtn');
       const exportHeaderBtn = document.getElementById('exportCsvHeaderBtn');
-      const backupHeaderBtn = document.getElementById('backupHeaderBtn');
-      const restoreHeaderBtn = document.getElementById('restoreHeaderBtn');
       const codeBackupHeaderBtn = document.getElementById('codeBackupHeaderBtn');
       const debtExportBtn = document.getElementById('debtExportBtn');
 
@@ -1496,14 +1499,6 @@
           exportHeaderBtn.classList.remove('md:inline-flex');
           exportHeaderBtn.classList.add('hidden');
         }
-        if (backupHeaderBtn) {
-          backupHeaderBtn.classList.remove('lg:inline-flex');
-          backupHeaderBtn.classList.add('hidden');
-        }
-        if (restoreHeaderBtn) {
-          restoreHeaderBtn.classList.remove('lg:inline-flex');
-          restoreHeaderBtn.classList.add('hidden');
-        }
         if (codeBackupHeaderBtn) codeBackupHeaderBtn.classList.add('hidden');
       } else {
         if (roleBtn) {
@@ -1523,12 +1518,6 @@
         if (debtExportBtn) debtExportBtn.classList.remove('hidden');
         if (exportHeaderBtn) {
           exportHeaderBtn.classList.add('md:inline-flex');
-        }
-        if (backupHeaderBtn) {
-          backupHeaderBtn.classList.add('lg:inline-flex');
-        }
-        if (restoreHeaderBtn) {
-          restoreHeaderBtn.classList.add('lg:inline-flex');
         }
         if (codeBackupHeaderBtn) codeBackupHeaderBtn.classList.remove('hidden');
       }
@@ -1727,8 +1716,17 @@
     let redoStack = [];
     const MAX_UNDO = 10;
     const AUTO_BACKUP_KEY = "VIET_LEE_AUTO_BACKUPS_V1";
+    const AUTO_BACKUP_CFG_KEY = "VIET_LEE_AUTO_BACKUP_CFG_V1";
     const MAX_AUTO_BACKUPS = 100;
     let autoBackups = [];
+    let autoBackupTimer = null;
+    let selectedBackupDirHandle = null;
+    let autoBackupCfg = {
+      enabled: true,
+      intervalHours: 12,
+      lastSavedAt: null,
+      lastFileName: ''
+    };
     let pendingDeleteAction = null;
 
     function saveHistoryStacks() {
@@ -3604,7 +3602,16 @@
             }
           }
 
-          orders[index] = { ...orders[index], ...orderData };
+          const mergedOrder = { ...orders[index], ...orderData };
+          if (Array.isArray(mergedOrder.statuses) && mergedOrder.statuses.length > 0) {
+            mergedOrder.statuses = [...mergedOrder.statuses];
+            mergedOrder.statuses[0] = orderData.status;
+          }
+          if (Array.isArray(mergedOrder.statusDates) && mergedOrder.statusDates.length > 0) {
+            mergedOrder.statusDates = [...mergedOrder.statusDates];
+            mergedOrder.statusDates[0] = orderData.statusDate;
+          }
+          orders[index] = mergedOrder;
           if (diffVND === 0 || orderData.isViet) {
             showToast("Đã cập nhật đơn hàng thành công!");
           }
@@ -3762,189 +3769,6 @@
       a.click();
       document.body.removeChild(a);
       showToast("Đã xuất danh sách đơn hàng sang file CSV/Excel thành công!");
-    }
-
-    // TÍNH NĂNG SAO LƯU DỰ PHÒNG DỮ LIỆU TOÀN DIỆN RA FILE JSON
-    function exportDataBackupJSON() {
-      const now = new Date();
-      const pad = (n) => String(n).padStart(2, '0');
-      const timeStr = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}_${pad(now.getHours())}h${pad(now.getMinutes())}`;
-
-      const backupData = {
-        exportedAt: now.toISOString(),
-        exportedAtVi: `${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()} ${pad(now.getHours())}:${pad(now.getMinutes())}`,
-        version: "7.0",
-        appName: "VietLee_Order_System",
-        orders: orders || [],
-        payments: payments || [],
-        manualDebts: manualDebts || [],
-        orderHistory: orderHistory || [],
-        refundHistory: refundHistory || [],
-        autoBackups: (autoBackups || []).slice(0, MAX_AUTO_BACKUPS),
-        orderHistory: orderHistory || [],
-        refundHistory: refundHistory || [],
-        customerPhones: customerPhones || [],
-        adminPhone: adminPhone || '0877642888',
-        adminPin: adminPin || '271140',
-        undoStack: (undoStack || []).slice(-MAX_UNDO),
-        redoStack: (redoStack || []).slice(-MAX_UNDO),
-        isDeliveredCollapsed: !!isDeliveredCollapsed,
-        cloudConfig: localStorage.getItem(CLOUD_CONFIG_KEY) || DEFAULT_CLOUD_CONFIG,
-        cloudRoom: localStorage.getItem(CLOUD_ROOM_KEY) || DEFAULT_CLOUD_ROOM,
-        theme: localStorage.getItem('theme') || 'light'
-      };
-
-      const blob = new Blob([JSON.stringify(backupData, null, 2)], { type: "application/json;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `VietLee_Full_Backup_${timeStr}.json`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      showToast(`✅ Đã xuất file sao lưu toàn bộ (${orders.length} đơn, ${payments.length} lần nạp, ${manualDebts.length} khoản nợ)!`);
-    }
-
-    // TÍNH NĂNG NẠP LẠI (RESTORE) TỪ FILE SAO LƯU .JSON KHI NÂNG CẤP HOẶC ĐỔI CODE
-    let pendingBackupDataToRestore = null;
-
-    function triggerImportBackupFile() {
-      const fileInput = document.getElementById('backupFileInput');
-      if (fileInput) {
-        fileInput.value = '';
-        fileInput.click();
-      }
-    }
-
-    function handleImportBackupFile(event) {
-      const file = event.target.files?.[0];
-      if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        try {
-          const content = e.target.result;
-          const data = JSON.parse(content);
-
-          if (!data || (!Array.isArray(data.orders) && !Array.isArray(data.payments))) {
-            showToast("❌ File không đúng định dạng sao lưu của hệ thống!");
-            return;
-          }
-
-          pendingBackupDataToRestore = data;
-          openRestorePreviewModal(data);
-        } catch (err) {
-          showToast(`❌ Lỗi khi đọc file sao lưu: ${err.message}`);
-        }
-      };
-      reader.readAsText(file);
-    }
-
-    function openRestorePreviewModal(data) {
-      const modal = document.getElementById('restorePreviewModal');
-      if (!modal) return;
-
-      document.getElementById('restoreBackupTime').textContent = data.exportedAtVi || (data.exportedAt ? formatDateVi(data.exportedAt.split('T')[0]) : 'Không rõ');
-      document.getElementById('restoreOrdersCount').textContent = `${data.orders?.length || 0} đơn`;
-      document.getElementById('restorePaymentsCount').textContent = `${data.payments?.length || 0} lần`;
-      document.getElementById('restoreDebtsCount').textContent = `${data.manualDebts?.length || 0} khoản`;
-      document.getElementById('restorePhonesCount').textContent = `${data.customerPhones?.length || 0} số`;
-
-      modal.classList.remove('hidden');
-      safeCreateIcons();
-    }
-
-    function closeRestorePreviewModal() {
-      const modal = document.getElementById('restorePreviewModal');
-      if (modal) modal.classList.add('hidden');
-      pendingBackupDataToRestore = null;
-    }
-
-    function confirmExecuteRestore() {
-      if (!pendingBackupDataToRestore) return;
-      const data = pendingBackupDataToRestore;
-      const mode = document.querySelector('input[name="restoreMode"]:checked')?.value || 'OVERWRITE';
-
-      saveUndoState("Khôi phục toàn bộ hệ thống từ file");
-
-      if (mode === 'OVERWRITE') {
-        // Ghi đè toàn bộ
-        orders = Array.isArray(data.orders) ? data.orders : [];
-        payments = Array.isArray(data.payments) ? data.payments : [];
-        manualDebts = Array.isArray(data.manualDebts) ? data.manualDebts : [];
-        orderHistory = Array.isArray(data.orderHistory) ? data.orderHistory : [];
-        refundHistory = Array.isArray(data.refundHistory) ? data.refundHistory : [];
-      } else {
-        // Chế độ gộp (Merge)
-        if (Array.isArray(data.orders)) {
-          const existingIds = new Set(orders.map(o => o.id));
-          data.orders.forEach(o => {
-            if (!existingIds.has(o.id)) orders.push(o);
-          });
-        }
-        if (Array.isArray(data.payments)) {
-          const existingPayIds = new Set(payments.map(p => p.id));
-          data.payments.forEach(p => {
-            if (!existingPayIds.has(p.id)) payments.push(p);
-          });
-        }
-        if (Array.isArray(data.manualDebts)) {
-          const existingDebtIds = new Set(manualDebts.map(d => d.id));
-          data.manualDebts.forEach(d => {
-            if (!existingDebtIds.has(d.id)) manualDebts.push(d);
-          });
-        }
-      }
-
-      // Khôi phục danh sách SĐT khách & cấu hình Admin
-      if (Array.isArray(data.customerPhones)) {
-        customerPhones = data.customerPhones;
-        localStorage.setItem(CUSTOMER_PHONES_KEY, JSON.stringify(customerPhones));
-      }
-      if (data.adminPhone) {
-        adminPhone = data.adminPhone;
-        localStorage.setItem(ADMIN_PHONE_KEY, adminPhone);
-      }
-      if (data.adminPin) {
-        adminPin = data.adminPin;
-        localStorage.setItem(ADMIN_PIN_KEY, adminPin);
-      }
-      if (mode === 'OVERWRITE') {
-        if (Array.isArray(data.undoStack)) {
-          undoStack = data.undoStack.slice(-MAX_UNDO);
-        }
-        if (Array.isArray(data.redoStack)) {
-          redoStack = data.redoStack.slice(-MAX_UNDO);
-        }
-        saveHistoryStacks();
-      }
-      if (typeof data.isDeliveredCollapsed === 'boolean') {
-        isDeliveredCollapsed = data.isDeliveredCollapsed;
-        localStorage.setItem(DELIVERED_COLLAPSED_KEY, isDeliveredCollapsed ? 'true' : 'false');
-      }
-      if (data.cloudConfig && data.cloudConfig !== 'DISABLED') {
-        localStorage.setItem(CLOUD_CONFIG_KEY, data.cloudConfig);
-        if (data.cloudRoom) localStorage.setItem(CLOUD_ROOM_KEY, data.cloudRoom);
-        connectToFirebase(data.cloudConfig, data.cloudRoom || DEFAULT_CLOUD_ROOM);
-      }
-
-      // Lưu LocalStorage & Đồng bộ lên Cloud ngay lập tức
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
-      localStorage.setItem(PAYMENTS_KEY, JSON.stringify(payments));
-      localStorage.setItem(MANUAL_DEBTS_KEY, JSON.stringify(manualDebts));
-      localStorage.setItem(ORDER_HISTORY_KEY, JSON.stringify(orderHistory));
-      localStorage.setItem(REFUND_HISTORY_KEY, JSON.stringify(refundHistory));
-      triggerRealtimeSync("Khôi phục toàn bộ dữ liệu từ file");
-
-      // Cập nhật lại giao diện
-      populateTimeDropdown();
-      renderDashboard();
-      renderDebtLedger();
-      updateUndoButtonUI();
-      if (typeof closeRoleModal === 'function') closeRoleModal();
-      closeRestorePreviewModal();
-
-      showToast(`✅ Đã khôi phục thành công ${orders.length} đơn hàng!`);
     }
 
     // COPY TRACKING 1-CLICK
@@ -4206,6 +4030,8 @@
         orders: orders || [],
         payments: payments || [],
         manualDebts: manualDebts || [],
+        orderHistory: orderHistory || [],
+        refundHistory: refundHistory || [],
         undoStack: (undoStack || []).slice(-MAX_UNDO),
         redoStack: (redoStack || []).slice(-MAX_UNDO),
         isDeliveredCollapsed: !!isDeliveredCollapsed,
@@ -4285,7 +4111,7 @@
     }
 
 
-    // ================== KHO BACKUP TỰ ĐỘNG MỖI THAO TÁC & KHÔI PHỤC BẰNG MÃ ==================
+    // ================== HỆ THỐNG TỰ ĐỘNG SAO LƯU JSON ĐỊNH KỲ (12H), TẢI FILE & KHÔI PHỤC ==================
     function loadAutoBackups() {
       try {
         const raw = localStorage.getItem(AUTO_BACKUP_KEY);
@@ -4294,13 +4120,38 @@
       } catch (e) {
         autoBackups = [];
       }
+      try {
+        const cfgRaw = localStorage.getItem(AUTO_BACKUP_CFG_KEY);
+        if (cfgRaw) {
+          const parsed = JSON.parse(cfgRaw);
+          if (parsed && typeof parsed === 'object') {
+            autoBackupCfg = {
+              enabled: parsed.enabled !== false,
+              intervalHours: Number(parsed.intervalHours) > 0 ? Number(parsed.intervalHours) : 12,
+              lastSavedAt: parsed.lastSavedAt ? Number(parsed.lastSavedAt) : null,
+              lastFileName: parsed.lastFileName || ''
+            };
+          }
+        }
+      } catch (e) {}
+      if (!autoBackupCfg.lastSavedAt) {
+        autoBackupCfg.lastSavedAt = Date.now();
+        saveAutoBackupCfg();
+      }
+      updateHeaderAutoBackupDot();
+    }
+
+    function saveAutoBackupCfg() {
+      try {
+        localStorage.setItem(AUTO_BACKUP_CFG_KEY, JSON.stringify(autoBackupCfg));
+      } catch (e) {}
+      updateHeaderAutoBackupDot();
     }
 
     function saveAutoBackups() {
       try {
         localStorage.setItem(AUTO_BACKUP_KEY, JSON.stringify(autoBackups.slice(0, MAX_AUTO_BACKUPS)));
       } catch (e) {
-        // Nếu đầy bộ nhớ trình duyệt, tự thu gọn dần bớt bản cũ nhất
         let limit = autoBackups.length - 10;
         while (limit > 0) {
           try {
@@ -4314,56 +4165,294 @@
       }
     }
 
-    function createCleanSystemSnapshot() {
-      return JSON.parse(JSON.stringify({
+    function updateHeaderAutoBackupDot() {
+      const dot = document.getElementById('headerAutoBackupDot');
+      if (!dot) return;
+      if (autoBackupCfg.enabled) {
+        dot.className = "w-1.5 h-1.5 rounded-full bg-emerald-500 flex-shrink-0";
+      } else {
+        dot.className = "w-1.5 h-1.5 rounded-full bg-slate-400 flex-shrink-0";
+      }
+    }
+
+    function getAutoBackupIntervalMs() {
+      const hrs = Number(autoBackupCfg.intervalHours) > 0 ? Number(autoBackupCfg.intervalHours) : 12;
+      return hrs * 60 * 60 * 1000;
+    }
+
+    function buildFullBackupJsonObject() {
+      const now = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      return {
+        exportedAt: now.toISOString(),
+        exportedAtVi: `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())} - ${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()}`,
+        version: "7.0",
+        appName: "VietLee_Order_System",
         orders: orders || [],
         payments: payments || [],
         manualDebts: manualDebts || [],
         orderHistory: orderHistory || [],
         refundHistory: refundHistory || [],
-        settings: {
-          adminPhone: adminPhone || '0877642888',
-          adminPin: adminPin || '271140',
-          customerPhones: customerPhones || []
-        },
-        isDeliveredCollapsed: !!isDeliveredCollapsed
-      }));
+        customerPhones: customerPhones || [],
+        adminPhone: adminPhone || '0877642888',
+        adminPin: adminPin || '271140',
+        undoStack: (undoStack || []).slice(-MAX_UNDO),
+        redoStack: (redoStack || []).slice(-MAX_UNDO),
+        isDeliveredCollapsed: !!isDeliveredCollapsed,
+        cloudConfig: localStorage.getItem(CLOUD_CONFIG_KEY) || DEFAULT_CLOUD_CONFIG,
+        cloudRoom: localStorage.getItem(CLOUD_ROOM_KEY) || DEFAULT_CLOUD_ROOM,
+        theme: localStorage.getItem('theme') || 'light'
+      };
     }
 
-    function recordAutoBackup(actionName = "Thao tác") {
+    function buildBackupFileName() {
       const now = new Date();
       const pad = (n) => String(n).padStart(2, '0');
-      const timeVi = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())} ${pad(now.getDate())}/${pad(now.getMonth() + 1)}`;
-      const entry = {
-        id: `BK-${Date.now().toString().slice(-6)}-${Math.random().toString(36).slice(2, 5).toUpperCase()}`,
-        createdAt: Date.now(),
-        timeVi,
-        action: actionName,
-        summary: `${orders.length} đơn • ${orderHistory.length} lên đơn • ${refundHistory.length} hoàn • ${payments.length} nạp`,
-        data: createCleanSystemSnapshot()
-      };
-      autoBackups.unshift(entry);
-      if (autoBackups.length > MAX_AUTO_BACKUPS) {
-        autoBackups = autoBackups.slice(0, MAX_AUTO_BACKUPS);
+      return `VietLee_FullBackup_${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}_${pad(now.getHours())}-${pad(now.getMinutes())}-${pad(now.getSeconds())}.json`;
+    }
+
+    async function writeOrDownloadBackupJson(fileName, jsonText) {
+      // Nếu người dùng đã chọn thư mục cục bộ qua File System Access API
+      if (selectedBackupDirHandle && typeof selectedBackupDirHandle.getFileHandle === 'function') {
+        try {
+          const fileHandle = await selectedBackupDirHandle.getFileHandle(fileName, { create: true });
+          const writable = await fileHandle.createWritable();
+          await writable.write(jsonText);
+          await writable.close();
+          return { savedToFolder: true, folderName: selectedBackupDirHandle.name || 'Thư mục đã chọn' };
+        } catch (err) {
+          addRealtimeLog('ERROR', `Không ghi được vào thư mục đã chọn (${err.message}), chuyển sang tải về Downloads.`);
+        }
       }
-      saveAutoBackups();
+
+      // Mặc định: tải trực tiếp về thư mục Downloads
+      const blob = new Blob([jsonText], { type: "application/json;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      return { savedToFolder: false, folderName: 'Thư mục Tải xuống (Downloads)' };
     }
 
-    function encodeBackupToCode(snapshotObj) {
-      const payload = {
-        version: "7.0",
-        exportedAt: new Date().toISOString(),
-        ...snapshotObj
-      };
-      return "VLCODE:" + btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+    async function runJsonBackupAndReset(isManual = false) {
+      const payload = buildFullBackupJsonObject();
+      const fileName = buildBackupFileName();
+      const jsonText = JSON.stringify(payload, null, 2);
+
+      const res = await writeOrDownloadBackupJson(fileName, jsonText);
+      autoBackupCfg.lastSavedAt = Date.now();
+      autoBackupCfg.lastFileName = fileName;
+      saveAutoBackupCfg();
+      renderAutoBackupModalUI();
+
+      const msg = res.savedToFolder
+        ? `✅ Đã lưu file ${fileName} vào thư mục "${res.folderName}" & reset chu kỳ ${autoBackupCfg.intervalHours}h!`
+        : `✅ Đã tải file ${fileName} (${orders.length} đơn) & reset chu kỳ ${autoBackupCfg.intervalHours}h!`;
+      addRealtimeLog('LOCAL', `${isManual ? 'Lưu thủ công' : 'Auto Backup định kỳ'}: ${fileName}`);
+      if (isManual) {
+        showToast(msg);
+      } else {
+        showToast(`💾 Đã tự động sao lưu định kỳ (${autoBackupCfg.intervalHours}h): ${fileName}`);
+      }
     }
 
-    function applySnapshotDataObject(dataObj, actionLabel = "Khôi phục từ mã Backup") {
+    function runManualSaveAndResetTimer() {
+      runJsonBackupAndReset(true);
+    }
+
+    function downloadFullBackupJsonFile() {
+      const payload = buildFullBackupJsonObject();
+      const fileName = buildBackupFileName();
+      const jsonText = JSON.stringify(payload, null, 2);
+      const blob = new Blob([jsonText], { type: "application/json;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast(`✅ Đã tải file sao lưu đầy đủ: ${fileName}`);
+    }
+
+    async function pickAutoBackupDirectory() {
+      if (typeof window.showDirectoryPicker !== 'function') {
+        showToast("Trình duyệt hiện tại chưa hỗ trợ chọn thư mục trực tiếp — file sẽ tự lưu về thư mục Tải xuống (Downloads).");
+        return;
+      }
+      try {
+        const dirHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
+        if (dirHandle) {
+          selectedBackupDirHandle = dirHandle;
+          renderAutoBackupModalUI();
+          showToast(`✅ Đã chọn thư mục lưu: "${dirHandle.name}"`);
+        }
+      } catch (err) {
+        if (err && err.name !== 'AbortError') {
+          showToast("Không thể chọn thư mục trên chế độ xem trước — hệ thống sẽ lưu về Downloads.");
+        }
+      }
+    }
+
+    function toggleAutoBackupEnabled(isChecked) {
+      autoBackupCfg.enabled = !!isChecked;
+      if (autoBackupCfg.enabled && !autoBackupCfg.lastSavedAt) {
+        autoBackupCfg.lastSavedAt = Date.now();
+      }
+      saveAutoBackupCfg();
+      renderAutoBackupModalUI();
+      showToast(autoBackupCfg.enabled
+        ? `✅ Đã bật Tự động sao lưu mỗi ${autoBackupCfg.intervalHours} giờ!`
+        : "Đã tạm tắt Tự động sao lưu định kỳ.");
+    }
+
+    function changeAutoBackupInterval(hoursVal) {
+      const hrs = Number(hoursVal) || 12;
+      autoBackupCfg.intervalHours = hrs;
+      saveAutoBackupCfg();
+      renderAutoBackupModalUI();
+      showToast(`✅ Đã đặt chu kỳ tự động sao lưu: mỗi ${hrs} giờ.`);
+    }
+
+    function checkAndRunScheduledAutoBackup() {
+      if (!autoBackupCfg.enabled) return;
+      const now = Date.now();
+      const lastTime = autoBackupCfg.lastSavedAt ? Number(autoBackupCfg.lastSavedAt) : now;
+      if (!autoBackupCfg.lastSavedAt) {
+        autoBackupCfg.lastSavedAt = now;
+        saveAutoBackupCfg();
+        return;
+      }
+      if (now - lastTime >= getAutoBackupIntervalMs()) {
+        runJsonBackupAndReset(false);
+      }
+    }
+
+    function startAutoBackupScheduler() {
+      if (autoBackupTimer) clearInterval(autoBackupTimer);
+      checkAndRunScheduledAutoBackup();
+      autoBackupTimer = setInterval(() => {
+        checkAndRunScheduledAutoBackup();
+        const modal = document.getElementById('codeBackupModal');
+        if (modal && !modal.classList.contains('hidden')) {
+          renderAutoBackupModalUI();
+        }
+      }, 30 * 1000);
+    }
+
+    function formatDateTimeFullVi(ts) {
+      const d = new Date(ts);
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())} - ${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`;
+    }
+
+    function renderAutoBackupModalUI() {
+      const pill = document.getElementById('autoBackupStatusPill');
+      const toggle = document.getElementById('autoBackupEnabledToggle');
+      const select = document.getElementById('autoBackupIntervalSelect');
+      const lastTimeEl = document.getElementById('autoBackupLastTime');
+      const lastFileEl = document.getElementById('autoBackupLastFile');
+      const countdownEl = document.getElementById('autoBackupCountdown');
+      const nextTimeEl = document.getElementById('autoBackupNextTime');
+      const folderEl = document.getElementById('autoBackupFolderLabel');
+      const saveNowText = document.getElementById('autoBackupSaveNowBtnText');
+
+      const hrs = autoBackupCfg.intervalHours || 12;
+
+      if (toggle) toggle.checked = !!autoBackupCfg.enabled;
+      if (select) select.value = String(hrs);
+      if (saveNowText) saveNowText.textContent = `Lưu ngay & Reset ${hrs}h`;
+
+      if (pill) {
+        if (autoBackupCfg.enabled) {
+          pill.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800";
+          pill.textContent = `Đang bật (${hrs}h)`;
+        } else {
+          pill.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-200 text-slate-600 dark:bg-slate-800 dark:text-slate-400 border border-slate-300 dark:border-slate-700";
+          pill.textContent = "Đang tắt";
+        }
+      }
+
+      if (lastTimeEl) {
+        lastTimeEl.textContent = autoBackupCfg.lastFileName && autoBackupCfg.lastSavedAt
+          ? formatDateTimeFullVi(autoBackupCfg.lastSavedAt)
+          : "Chưa lưu file nào";
+      }
+      if (lastFileEl) {
+        lastFileEl.textContent = autoBackupCfg.lastFileName || "Bấm 'Lưu ngay' để tạo file đầu tiên";
+        lastFileEl.title = autoBackupCfg.lastFileName || "";
+      }
+
+      if (countdownEl && nextTimeEl) {
+        if (!autoBackupCfg.enabled) {
+          countdownEl.textContent = "Đã tạm tắt";
+          countdownEl.className = "text-xs font-extrabold text-slate-400";
+          nextTimeEl.textContent = "Bật Auto để tiếp tục đếm";
+        } else {
+          const baseTs = autoBackupCfg.lastSavedAt || Date.now();
+          const nextTs = baseTs + getAutoBackupIntervalMs();
+          const diffMs = Math.max(0, nextTs - Date.now());
+          const totalMins = Math.ceil(diffMs / 60000);
+          const hLeft = Math.floor(totalMins / 60);
+          const mLeft = totalMins % 60;
+          countdownEl.className = "text-xs font-extrabold text-blue-600 dark:text-blue-400";
+          countdownEl.textContent = hLeft > 0 ? `Còn ${hLeft} giờ ${mLeft} phút` : `Còn ${mLeft} phút`;
+          nextTimeEl.textContent = `Lúc ${formatDateTimeFullVi(nextTs)}`;
+        }
+      }
+
+      if (folderEl) {
+        folderEl.textContent = selectedBackupDirHandle?.name
+          ? `Thư mục đã chọn (${selectedBackupDirHandle.name})`
+          : "Thư mục Tải xuống (Downloads)";
+      }
+    }
+
+    function openCodeBackupModal() {
+      const modal = document.getElementById('codeBackupModal');
+      if (!modal) return;
+      checkAndRunScheduledAutoBackup();
+      renderAutoBackupModalUI();
+      modal.classList.remove('hidden');
+      safeCreateIcons();
+    }
+
+    function closeCodeBackupModal() {
+      const modal = document.getElementById('codeBackupModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function triggerJsonRestoreFile() {
+      const inp = document.getElementById('jsonRestoreFileInput');
+      if (inp) {
+        inp.value = '';
+        inp.click();
+      }
+    }
+
+    function applySnapshotDataObject(dataObj, actionLabel = "Khôi phục từ file JSON") {
       saveUndoState(actionLabel);
       orders = Array.isArray(dataObj.orders) ? dataObj.orders : [];
       payments = Array.isArray(dataObj.payments) ? dataObj.payments : [];
       manualDebts = Array.isArray(dataObj.manualDebts) ? dataObj.manualDebts : [];
-      orderHistory = Array.isArray(dataObj.orderHistory) ? dataObj.orderHistory : [];
+      if (Array.isArray(dataObj.orderHistory)) {
+        orderHistory = dataObj.orderHistory;
+      } else {
+        orderHistory = orders.filter(o => !o.isViet).map(o => ({
+          id: `ORDHIST-${o.id}`,
+          orderId: o.id,
+          date: o.date,
+          createdAt: o.createdAt || (o.date ? new Date(o.date).getTime() : Date.now()),
+          description: `Lên đơn: ${o.product} (${o.quantity || '1'})`,
+          reference: o.orderCode || o.id,
+          amount: calculateTotalVND(o)
+        }));
+      }
       refundHistory = Array.isArray(dataObj.refundHistory) ? dataObj.refundHistory : [];
 
       const settings = dataObj.settings || {};
@@ -4399,109 +4488,64 @@
       renderDashboard();
       renderDebtLedger();
       updateUndoButtonUI();
-      renderAutoBackupList();
     }
 
-    function openCodeBackupModal() {
-      const modal = document.getElementById('codeBackupModal');
-      if (!modal) return;
-      renderAutoBackupList();
-      modal.classList.remove('hidden');
-      safeCreateIcons();
-    }
-
-    function closeCodeBackupModal() {
-      const modal = document.getElementById('codeBackupModal');
-      if (modal) modal.classList.add('hidden');
-    }
-
-    function renderAutoBackupList() {
-      const container = document.getElementById('autoBackupListContainer');
-      const badge = document.getElementById('autoBackupCountBadge');
-      if (!container) return;
-      if (badge) badge.textContent = autoBackups.length;
-
-      if (autoBackups.length === 0) {
-        container.innerHTML = `<p class="text-center py-6 text-xs text-slate-400 italic">Chưa có mốc backup tự động nào. Mọi thao tác từ giờ sẽ tự lưu tại đây.</p>`;
-        return;
-      }
-
-      container.innerHTML = autoBackups.map((bk, idx) => `
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs">
-          <div class="min-w-0">
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 font-mono text-[10px] font-bold">${escapeHtml(bk.id)}</span>
-              <span class="font-bold text-slate-900 dark:text-white truncate">${escapeHtml(bk.action)}</span>
-              <span class="text-[10px] text-slate-400 font-mono">${escapeHtml(bk.timeVi || '')}</span>
-            </div>
-            <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">${escapeHtml(bk.summary || '')}</div>
-          </div>
-          <div class="flex items-center gap-1.5 flex-shrink-0">
-            <button type="button" onclick="copyBackupCodeById('${bk.id}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:text-indigo-600 transition">
-              Copy Mã
-            </button>
-            <button type="button" onclick="restoreFromAutoBackupId('${bk.id}')" class="px-3 py-1.5 rounded-xl text-[11px] font-bold bg-amber-500 hover:bg-amber-600 text-slate-950 transition shadow-sm">
-              Khôi phục
-            </button>
-          </div>
-        </div>
-      `).join('');
-      safeCreateIcons();
-    }
-
-    function copyCurrentSystemBackupCode() {
-      const code = encodeBackupToCode(createCleanSystemSnapshot());
-      copyTracking(code);
-      showToast("✅ Đã copy Mã Backup toàn bộ trạng thái hiện tại!");
-    }
-
-    function copyBackupCodeById(id) {
-      const bk = autoBackups.find(b => b.id === id);
-      if (!bk || !bk.data) return;
-      const code = encodeBackupToCode(bk.data);
-      copyTracking(code);
-      showToast(`✅ Đã copy Mã Backup của mốc [${bk.action}]!`);
-    }
-
-    function restoreFromAutoBackupId(id) {
-      const bk = autoBackups.find(b => b.id === id);
-      if (!bk || !bk.data) return;
-      applySnapshotDataObject(bk.data, `Khôi phục mốc ${bk.id}`);
-      showToast(`✅ Đã khôi phục hệ thống về mốc [${bk.action}] (${bk.timeVi})!`);
-    }
-
-    function restoreFromBackupCode() {
-      const raw = (document.getElementById('inputRestoreCode')?.value || '').trim();
-      if (!raw) {
-        showToast("Vui lòng dán Mã Backup (VLCODE:... hoặc JSON) trước!");
-        return;
-      }
-      try {
-        let parsed = null;
-        if (raw.startsWith('VLCODE:')) {
-          const b64 = raw.slice(7).trim();
-          const jsonStr = decodeURIComponent(escape(atob(b64)));
-          parsed = JSON.parse(jsonStr);
-        } else {
-          parsed = JSON.parse(raw);
+    function handleJsonRestoreFile(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const raw = String(e.target.result || '').trim();
+          let parsed = null;
+          if (raw.startsWith('VLCODE:')) {
+            const jsonStr = decodeURIComponent(escape(atob(raw.slice(7).trim())));
+            parsed = JSON.parse(jsonStr);
+          } else {
+            parsed = JSON.parse(raw);
+          }
+          if (!parsed || typeof parsed !== 'object' || (!Array.isArray(parsed.orders) && !Array.isArray(parsed.payments))) {
+            showToast("❌ File không đúng định dạng sao lưu .JSON của hệ thống!");
+            return;
+          }
+          applySnapshotDataObject(parsed, `Khôi phục từ file ${file.name}`);
+          closeCodeBackupModal();
+          showToast(`✅ Đã khôi phục thành công ${orders.length} đơn hàng & đồng bộ lên Cloud!`);
+        } catch (err) {
+          showToast("❌ Lỗi đọc file sao lưu: " + err.message);
         }
-        if (!parsed || typeof parsed !== 'object') {
-          showToast("❌ Mã Backup không hợp lệ!");
-          return;
+      };
+      reader.readAsText(file);
+    }
+
+    function confirmResetAllSystemData() {
+      openConfirmDeleteModal(
+        "Reset toàn bộ dữ liệu về 0",
+        "Xóa sạch toàn bộ đơn hàng, lịch sử lên đơn, đơn hoàn, nợ phát sinh, nạp tiền và đồng bộ xóa trắng lên Cloud? Bạn vẫn có thể bấm Hoàn tác (Ctrl+Z) nếu lỡ tay.",
+        () => {
+          saveUndoState("Reset toàn bộ dữ liệu về 0");
+          orders = [];
+          payments = [];
+          manualDebts = [];
+          orderHistory = [];
+          refundHistory = [];
+          saveData();
+          savePayments();
+          saveManualDebts();
+          saveOrderHistory();
+          saveRefundHistory();
+          populateTimeDropdown();
+          renderDashboard();
+          renderDebtLedger();
+          closeCodeBackupModal();
+          showToast("✅ Đã reset toàn bộ dữ liệu về 0 và đồng bộ lên Cloud!");
         }
-        applySnapshotDataObject(parsed, "Khôi phục từ Mã Backup");
-        document.getElementById('inputRestoreCode').value = '';
-        showToast(`✅ Đã khôi phục thành công (${orders.length} đơn hàng)!`);
-      } catch (err) {
-        showToast("❌ Lỗi giải mã Backup: " + err.message);
-      }
+      );
     }
 
     function triggerRealtimeSync(reason = "Cập nhật") {
       if (isApplyingRemoteUpdate) return;
-      if (!reason.startsWith("Tự động")) {
-        recordAutoBackup(reason);
-      }
+      checkAndRunScheduledAutoBackup();
       const payload = buildSyncPayload(reason);
 
       // 1. Đồng bộ tức thì giữa các tab cùng trình duyệt qua BroadcastChannel
@@ -4730,13 +4774,16 @@
       });
 
       document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible' && firebaseDbRef && isCloudConnected) {
-          firebaseDbRef.once('value').then(snap => {
-            const val = snap.val();
-            if (val && val.updatedBy !== CLIENT_ID) {
-              applyRemotePayload(val, 'Tự động đồng bộ khi mở lại');
-            }
-          }).catch(() => {});
+        if (document.visibilityState === 'visible') {
+          checkAndRunScheduledAutoBackup();
+          if (firebaseDbRef && isCloudConnected) {
+            firebaseDbRef.once('value').then(snap => {
+              const val = snap.val();
+              if (val && val.updatedBy !== CLIENT_ID) {
+                applyRemotePayload(val, 'Tự động đồng bộ khi mở lại');
+              }
+            }).catch(() => {});
+          }
         }
       });
 
@@ -4771,6 +4818,7 @@
       renderDashboard();
       updateUndoButtonUI();
       initRealtimeSync();
+      startAutoBackupScheduler();
 
       safeCreateIcons();
     });
