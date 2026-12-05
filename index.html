@@ -208,74 +208,65 @@
         </div>
       </section>
 
-      <!-- 1. SPOTLIGHT THỐNG KÊ (HIỂN THỊ PHÍA DƯỚI HAI NÚT TAB) -->
-      <section id="ordersSpotlightSection" class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white p-3 sm:p-5 shadow-xl border border-indigo-900/40 w-full">
+      <!-- 1. SPOTLIGHT THỐNG KÊ (HIỂN THỊ PHÍA DƯỚI HAI NÚT TAB - ĐÃ THU NHỎ 40%) -->
+      <section id="ordersSpotlightSection" class="relative overflow-hidden rounded-xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white px-2.5 py-2 sm:px-3.5 sm:py-2.5 shadow-lg border border-indigo-900/40 w-full">
         
         <!-- Background Glow Effects -->
-        <div class="absolute -right-16 -top-16 w-80 h-80 rounded-full bg-blue-500/15 blur-3xl pointer-events-none"></div>
-        <div class="absolute -left-16 -bottom-16 w-80 h-80 rounded-full bg-indigo-500/15 blur-3xl pointer-events-none"></div>
+        <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-blue-500/15 blur-3xl pointer-events-none"></div>
+        <div class="absolute -left-12 -bottom-12 w-56 h-56 rounded-full bg-indigo-500/15 blur-3xl pointer-events-none"></div>
 
         <!-- Spotlight Header -->
-        <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2 pb-2.5 border-b border-white/10">
-          <div class="flex items-center gap-1.5">
-            <span id="spotlightScopeBadge" class="text-[11px] sm:text-xs text-indigo-200 font-semibold px-2 py-0.5 sm:py-1 rounded-lg bg-indigo-500/20 border border-indigo-500/30 flex items-center gap-1.5 truncate">
-              <span class="w-2 h-2 rounded-full bg-indigo-400 animate-pulse flex-shrink-0"></span>
-              Đang xem: Đơn Thường / Đặt eBay
-            </span>
-          </div>
-
-          <div class="flex items-center gap-2">
-            <span class="text-[11px] sm:text-xs text-slate-400 font-medium" id="spotlightDeliveredText">
-              0 đơn đã giao thành công
-            </span>
-          </div>
+        <div class="relative z-10 flex items-center justify-end pb-1 border-b border-white/10">
+          <span class="text-[10px] sm:text-[11px] text-slate-400 font-medium" id="spotlightDeliveredText">
+            0 đơn đã giao thành công
+          </span>
         </div>
 
         <!-- Spotlight Numbers: USD LÊN ĐẦU, BỎ SỐ ĐƠN HÀNG, THÊM ĐÃ TT VÀ CÒN ĐANG NỢ -->
-        <div class="relative z-10 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 pt-2.5 sm:pt-3">
+        <div class="relative z-10 grid grid-cols-2 lg:grid-cols-4 gap-1.5 sm:gap-2 pt-1.5 sm:pt-2">
           
           <!-- Thẻ 1: USD (Hoặc Khối lượng Kg với List Việt Mua) - ĐÃ ĐƯA LÊN ĐẦU TIÊN -->
-          <div class="p-2.5 sm:p-3.5 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm flex flex-col justify-center">
-            <div class="flex items-center justify-between mb-1">
-              <span id="spotlightCard1Label" class="text-[10px] sm:text-[11px] font-semibold text-slate-400 uppercase tracking-wider">USD ($)</span>
-              <div id="spotlightCard1IconWrap" class="w-5 h-5 sm:w-6 sm:h-6 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center">
-                <i id="spotlightCard1Icon" data-lucide="dollar-sign" class="w-3 h-3 sm:w-3.5 sm:h-3.5"></i>
+          <div class="px-2 py-1.5 sm:px-2.5 sm:py-2 rounded-lg bg-white/5 border border-white/10 backdrop-blur-sm flex flex-col justify-center">
+            <div class="flex items-center justify-between mb-0.5">
+              <span id="spotlightCard1Label" class="text-[9px] sm:text-[10px] font-semibold text-slate-400 uppercase tracking-wider">USD ($)</span>
+              <div id="spotlightCard1IconWrap" class="w-4 h-4 sm:w-5 sm:h-5 rounded-md bg-blue-500/20 text-blue-400 flex items-center justify-center">
+                <i id="spotlightCard1Icon" data-lucide="dollar-sign" class="w-2.5 h-2.5 sm:w-3 sm:h-3"></i>
               </div>
             </div>
-            <h2 id="spotlightTotalUSD" class="text-lg sm:text-xl lg:text-2xl font-black text-blue-400 tracking-tight drop-shadow-sm truncate">$0.00</h2>
+            <h2 id="spotlightTotalUSD" class="text-sm sm:text-base lg:text-lg font-black text-blue-400 tracking-tight drop-shadow-sm truncate">$0.00</h2>
           </div>
 
           <!-- Thẻ 2: Tổng Tiền Hàng (VNĐ) -->
-          <div class="p-2.5 sm:p-3.5 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm flex flex-col justify-center">
-            <div class="flex items-center justify-between mb-1">
-              <span id="spotlightCard2Label" class="text-[10px] sm:text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Tổng tiền hàng</span>
-              <div class="w-5 h-5 sm:w-6 sm:h-6 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center">
-                <i data-lucide="coins" class="w-3 h-3 sm:w-3.5 sm:h-3.5"></i>
+          <div class="px-2 py-1.5 sm:px-2.5 sm:py-2 rounded-lg bg-white/5 border border-white/10 backdrop-blur-sm flex flex-col justify-center">
+            <div class="flex items-center justify-between mb-0.5">
+              <span id="spotlightCard2Label" class="text-[9px] sm:text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Tổng tiền hàng</span>
+              <div class="w-4 h-4 sm:w-5 sm:h-5 rounded-md bg-indigo-500/20 text-indigo-400 flex items-center justify-center">
+                <i data-lucide="coins" class="w-2.5 h-2.5 sm:w-3 sm:h-3"></i>
               </div>
             </div>
-            <h2 id="spotlightTotalVND" class="text-lg sm:text-xl lg:text-2xl font-black text-indigo-400 tracking-tight drop-shadow-sm truncate">0 ₫</h2>
+            <h2 id="spotlightTotalVND" class="text-sm sm:text-base lg:text-lg font-black text-indigo-400 tracking-tight drop-shadow-sm truncate">0 ₫</h2>
           </div>
 
           <!-- Thẻ 3: ĐÃ THANH TOÁN (Nạp tiền / Chuyển khoản) -->
-          <div class="p-2.5 sm:p-3.5 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm flex flex-col justify-center">
-            <div class="flex items-center justify-between mb-1">
-              <span class="text-[10px] sm:text-[11px] font-semibold text-emerald-300 uppercase tracking-wider">Đã thanh toán</span>
-              <div class="w-5 h-5 sm:w-6 sm:h-6 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
-                <i data-lucide="arrow-down-left" class="w-3 h-3 sm:w-3.5 sm:h-3.5"></i>
+          <div class="px-2 py-1.5 sm:px-2.5 sm:py-2 rounded-lg bg-white/5 border border-white/10 backdrop-blur-sm flex flex-col justify-center">
+            <div class="flex items-center justify-between mb-0.5">
+              <span class="text-[9px] sm:text-[10px] font-semibold text-emerald-300 uppercase tracking-wider">Đã thanh toán</span>
+              <div class="w-4 h-4 sm:w-5 sm:h-5 rounded-md bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                <i data-lucide="arrow-down-left" class="w-2.5 h-2.5 sm:w-3 sm:h-3"></i>
               </div>
             </div>
-            <h2 id="spotlightTotalPaid" class="text-lg sm:text-xl lg:text-2xl font-black text-emerald-400 tracking-tight drop-shadow-sm truncate">0 ₫</h2>
+            <h2 id="spotlightTotalPaid" class="text-sm sm:text-base lg:text-lg font-black text-emerald-400 tracking-tight drop-shadow-sm truncate">0 ₫</h2>
           </div>
 
           <!-- Thẻ 4: SỐ ĐANG NỢ / DƯ NỢ CÔNG NỢ -->
-          <div class="p-2.5 sm:p-3.5 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm flex flex-col justify-center">
-            <div class="flex items-center justify-between mb-1">
-              <span id="spotlightDebtLabel" class="text-[10px] sm:text-[11px] font-semibold text-rose-300 uppercase tracking-wider">Số đang nợ</span>
-              <div id="spotlightDebtIconWrap" class="w-5 h-5 sm:w-6 sm:h-6 rounded-lg bg-rose-500/20 text-rose-400 flex items-center justify-center">
-                <i id="spotlightDebtIcon" data-lucide="alert-circle" class="w-3 h-3 sm:w-3.5 sm:h-3.5"></i>
+          <div class="px-2 py-1.5 sm:px-2.5 sm:py-2 rounded-lg bg-white/5 border border-white/10 backdrop-blur-sm flex flex-col justify-center">
+            <div class="flex items-center justify-between mb-0.5">
+              <span id="spotlightDebtLabel" class="text-[9px] sm:text-[10px] font-semibold text-rose-300 uppercase tracking-wider">Số đang nợ</span>
+              <div id="spotlightDebtIconWrap" class="w-4 h-4 sm:w-5 sm:h-5 rounded-md bg-rose-500/20 text-rose-400 flex items-center justify-center">
+                <i id="spotlightDebtIcon" data-lucide="alert-circle" class="w-2.5 h-2.5 sm:w-3 sm:h-3"></i>
               </div>
             </div>
-            <h2 id="spotlightTotalDebt" class="text-lg sm:text-xl lg:text-2xl font-black text-rose-400 tracking-tight drop-shadow-sm truncate">0 ₫</h2>
+            <h2 id="spotlightTotalDebt" class="text-sm sm:text-base lg:text-lg font-black text-rose-400 tracking-tight drop-shadow-sm truncate">0 ₫</h2>
           </div>
 
         </div>
@@ -309,17 +300,6 @@
               <option value="US đã nhận">US đã nhận</option>
               <option value="Đã giao">Đã giao</option>
             </select>
-
-            <!-- Nút bật/tắt nhanh Thu gọn đơn Đã giao -->
-            <button 
-              id="toggleDeliveredCollapseBtn"
-              onclick="toggleDeliveredCollapse()"
-              title="Thu gọn hoặc mở rộng danh sách đơn Đã giao"
-              class="hidden px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 transition items-center gap-1.5 flex-shrink-0 cursor-pointer"
-            >
-              <i data-lucide="chevron-down" id="deliveredCollapseIcon" class="w-3.5 h-3.5 transition-transform duration-200"></i>
-              <span id="deliveredCollapseBtnText">Thu gọn đơn Đã giao</span>
-            </button>
 
             <!-- Reset Filter Button -->
             <button onclick="resetAllFilters()" title="Làm mới bộ lọc" class="p-1.5 rounded-xl text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white bg-slate-100 dark:bg-slate-800 transition flex-shrink-0">
@@ -1282,6 +1262,7 @@
     const CUSTOMER_PHONES_KEY = "VIET_LEE_CUSTOMER_PHONES_V1";
     const CURRENT_USER_PHONE_KEY = "VIET_LEE_CURRENT_LOGGED_PHONE_V1";
     const DELIVERED_COLLAPSED_KEY = "VIET_LEE_DELIVERED_COLLAPSED_V1";
+    const US_RECEIVED_COLLAPSED_KEY = "VIET_LEE_US_RECEIVED_COLLAPSED_V1";
 
     let orders = [];
     let payments = [];
@@ -1296,6 +1277,15 @@
     ];
     let loggedInPhone = '';
     let isDeliveredCollapsed = localStorage.getItem(DELIVERED_COLLAPSED_KEY) === 'true';
+    let isUsReceivedCollapsed = localStorage.getItem(US_RECEIVED_COLLAPSED_KEY) === 'true';
+
+    // Bật / Tắt trạng thái thu gọn nhóm đơn Kho US đã nhận
+    function toggleUsReceivedCollapse() {
+      isUsReceivedCollapsed = !isUsReceivedCollapsed;
+      localStorage.setItem(US_RECEIVED_COLLAPSED_KEY, isUsReceivedCollapsed ? 'true' : 'false');
+      triggerRealtimeSync("Đổi trạng thái thu gọn đơn Kho US đã nhận");
+      renderDashboard();
+    }
 
     // Bật / Tắt trạng thái thu gọn nhóm đơn Đã giao
     function toggleDeliveredCollapse() {
@@ -2282,9 +2272,11 @@
       let totalKg = 0;
       let totalShippingVND = 0;
       let deliveredCount = 0;
+      let usReceivedCount = 0;
 
       filteredList.forEach(item => {
         if (item.status === 'Đã giao') deliveredCount++;
+        if (item.status === 'US đã nhận') usReceivedCount++;
         const usd = Number(item.priceUSD || 0);
         totalUSD += usd;
         totalVND += calculateTotalVND(item);
@@ -2312,15 +2304,7 @@
         if (vietBar) vietBar.classList.add('hidden');
       }
 
-      // Label scope
-      let timeText = 'Tất cả thời gian';
-      if (selectedTime !== 'ALL') {
-        const [y, m] = selectedTime.split('-');
-        timeText = `Tháng ${parseInt(m)}/${y}`;
-      }
-      const catLabel = isViet ? 'List Việt Mua' : 'Đơn Thường / Đặt eBay';
-      const scopeBadge = document.getElementById('spotlightScopeBadge');
-      if (scopeBadge) scopeBadge.textContent = `Đang xem: ${catLabel} • ${timeText}`;
+
 
       const card1Label = document.getElementById('spotlightCard1Label');
       const card1Icon = document.getElementById('spotlightCard1Icon');
@@ -2354,15 +2338,15 @@
       if (card1Label) card1Label.textContent = "USD ($)";
       if (card1Icon) card1Icon.setAttribute('data-lucide', 'dollar-sign');
       if (card1IconWrap) {
-        card1IconWrap.className = "w-5 h-5 sm:w-6 sm:h-6 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center";
+        card1IconWrap.className = "w-4 h-4 sm:w-5 sm:h-5 rounded-md bg-blue-500/20 text-blue-400 flex items-center justify-center";
       }
       const usdElem = document.getElementById('spotlightTotalUSD');
       if (usdElem) {
-        usdElem.className = "text-lg sm:text-xl lg:text-2xl font-black text-blue-400 tracking-tight drop-shadow-sm truncate";
+        usdElem.className = "text-sm sm:text-base lg:text-lg font-black text-blue-400 tracking-tight drop-shadow-sm truncate";
         usdElem.textContent = formatUSD(totalUSD);
       }
       const delText = document.getElementById('spotlightDeliveredText');
-      if (delText) delText.textContent = `${deliveredCount} đã nhận/giao thành công (${filteredList.length} đơn)`;
+      if (delText) delText.textContent = `${deliveredCount} đã giao • ${usReceivedCount} kho US đã nhận (${filteredList.length} đơn)`;
 
       // 2. THẺ 2: TỔNG TIỀN HÀNG VNĐ
       const totalVNDElem = document.getElementById('spotlightTotalVND');
@@ -2381,32 +2365,32 @@
       if (remainingDebt > 0) {
         if (debtLabel) debtLabel.textContent = "Số đang nợ";
         if (debtElem) {
-          debtElem.className = "text-lg sm:text-xl lg:text-2xl font-black text-rose-400 tracking-tight drop-shadow-sm truncate";
+          debtElem.className = "text-sm sm:text-base lg:text-lg font-black text-rose-400 tracking-tight drop-shadow-sm truncate";
           debtElem.textContent = `- ${formatVND(remainingDebt)}`;
         }
         if (debtIcon) debtIcon.setAttribute('data-lucide', 'alert-circle');
         if (debtIconWrap) {
-          debtIconWrap.className = "w-5 h-5 sm:w-6 sm:h-6 rounded-lg bg-rose-500/20 text-rose-400 flex items-center justify-center";
+          debtIconWrap.className = "w-4 h-4 sm:w-5 sm:h-5 rounded-md bg-rose-500/20 text-rose-400 flex items-center justify-center";
         }
       } else if (remainingDebt < 0) {
         if (debtLabel) debtLabel.textContent = "Dư tiền cọc";
         if (debtElem) {
-          debtElem.className = "text-lg sm:text-xl lg:text-2xl font-black text-emerald-400 tracking-tight drop-shadow-sm truncate";
+          debtElem.className = "text-sm sm:text-base lg:text-lg font-black text-emerald-400 tracking-tight drop-shadow-sm truncate";
           debtElem.textContent = `+ ${formatVND(Math.abs(remainingDebt))}`;
         }
         if (debtIcon) debtIcon.setAttribute('data-lucide', 'check-check');
         if (debtIconWrap) {
-          debtIconWrap.className = "w-5 h-5 sm:w-6 sm:h-6 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center";
+          debtIconWrap.className = "w-4 h-4 sm:w-5 sm:h-5 rounded-md bg-emerald-500/20 text-emerald-400 flex items-center justify-center";
         }
       } else {
         if (debtLabel) debtLabel.textContent = "Công nợ";
         if (debtElem) {
-          debtElem.className = "text-lg sm:text-xl lg:text-2xl font-black text-slate-300 tracking-tight drop-shadow-sm truncate";
+          debtElem.className = "text-sm sm:text-base lg:text-lg font-black text-slate-300 tracking-tight drop-shadow-sm truncate";
           debtElem.textContent = "0 ₫";
         }
         if (debtIcon) debtIcon.setAttribute('data-lucide', 'shield-check');
         if (debtIconWrap) {
-          debtIconWrap.className = "w-5 h-5 sm:w-6 sm:h-6 rounded-lg bg-slate-500/20 text-slate-400 flex items-center justify-center";
+          debtIconWrap.className = "w-4 h-4 sm:w-5 sm:h-5 rounded-md bg-slate-500/20 text-slate-400 flex items-center justify-center";
         }
       }
 
@@ -2483,9 +2467,7 @@
       const emptyState = document.getElementById('tableEmptyState');
       const tableCountBadge = document.getElementById('tableCountBadge');
       const tableSummaryText = document.getElementById('tableSummaryText');
-      const toggleDeliveredBtn = document.getElementById('toggleDeliveredCollapseBtn');
-      const deliveredCollapseIcon = document.getElementById('deliveredCollapseIcon');
-      const deliveredCollapseBtnText = document.getElementById('deliveredCollapseBtnText');
+
 
       const mobileContainer = document.getElementById('ordersMobileCardList');
       tbody.innerHTML = '';
@@ -2495,7 +2477,7 @@
 
       if (list.length === 0) {
         emptyState.classList.remove('hidden');
-        if (toggleDeliveredBtn) toggleDeliveredBtn.classList.add('hidden');
+
         return;
       }
       emptyState.classList.add('hidden');
@@ -2503,38 +2485,25 @@
       const isVietTab = selectedCategory === 'VIET';
       const colSpanTotal = isVietTab ? 13 : 13;
 
-      // Tách danh sách thành: Nhóm đơn đang xử lý và Nhóm đơn đã giao
+      // Tách danh sách thành: Nhóm đơn đang xử lý, Nhóm Kho US đã nhận và Nhóm đơn đã giao
       const activeOrders = [];
+      const usReceivedOrders = [];
       const deliveredOrders = [];
 
       list.forEach(order => {
         if (order.status === 'Đã giao') {
           deliveredOrders.push(order);
+        } else if (order.status === 'US đã nhận') {
+          usReceivedOrders.push(order);
         } else {
           activeOrders.push(order);
         }
       });
 
-      // Cập nhật nút bấm thu gọn trên thanh bộ lọc
-      if (toggleDeliveredBtn) {
-        if (deliveredOrders.length > 0) {
-          toggleDeliveredBtn.classList.remove('hidden');
-          toggleDeliveredBtn.classList.add('inline-flex');
-          if (isDeliveredCollapsed) {
-            deliveredCollapseBtnText.textContent = `Hiện ${deliveredOrders.length} đơn Đã giao`;
-            if (deliveredCollapseIcon) deliveredCollapseIcon.className = "w-3.5 h-3.5 transition-transform duration-200 -rotate-90";
-          } else {
-            deliveredCollapseBtnText.textContent = `Thu gọn ${deliveredOrders.length} đơn Đã giao`;
-            if (deliveredCollapseIcon) deliveredCollapseIcon.className = "w-3.5 h-3.5 transition-transform duration-200 rotate-0";
-          }
-        } else {
-          toggleDeliveredBtn.classList.add('hidden');
-          toggleDeliveredBtn.classList.remove('inline-flex');
-        }
-      }
 
-      // Hàm render cho từng hàng đơn hàng
-      const renderRow = (order, index, isDeliveredItem = false) => {
+
+      // Hàm render cho từng hàng đơn hàng (groupType: 'active' | 'us_received' | 'delivered')
+      const renderRow = (order, index, groupType = 'active') => {
         const totalVND = calculateTotalVND(order);
         const trackingsArr = getOrderTrackings(order);
         const createdStatuses = getOrderCreatedStatuses(order, trackingsArr);
@@ -2549,7 +2518,10 @@
         };
 
         const tr = document.createElement('tr');
-        tr.className = `hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors ${isDeliveredItem ? 'bg-emerald-50/20 dark:bg-emerald-950/10' : ''}`;
+        const rowBgClass = groupType === 'delivered'
+          ? 'bg-emerald-50/20 dark:bg-emerald-950/10'
+          : (groupType === 'us_received' ? 'bg-blue-50/20 dark:bg-blue-950/10' : '');
+        tr.className = `hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors ${rowBgClass}`;
         
         tr.innerHTML = `
           <!-- 1. STT -->
@@ -2746,7 +2718,7 @@
         return tr;
       };
 
-      const renderMobileCard = (order, index, isDeliveredItem = false) => {
+      const renderMobileCard = (order, index, groupType = 'active') => {
         const totalVND = calculateTotalVND(order);
         const trackingsArr = getOrderTrackings(order);
         const createdStatuses = getOrderCreatedStatuses(order, trackingsArr);
@@ -2761,7 +2733,10 @@
         const safeHref = order.url ? (/^https?:\/\//i.test(order.url.trim()) ? order.url.trim() : ('https://' + order.url.trim())) : '';
 
         const card = document.createElement('div');
-        card.className = `p-3.5 space-y-2.5 ${isDeliveredItem ? 'bg-emerald-50/20 dark:bg-emerald-950/10' : ''}`;
+        const cardBgClass = groupType === 'delivered'
+          ? 'bg-emerald-50/20 dark:bg-emerald-950/10'
+          : (groupType === 'us_received' ? 'bg-blue-50/20 dark:bg-blue-950/10' : '');
+        card.className = `p-3.5 space-y-2.5 ${cardBgClass}`;
         card.innerHTML = `
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-1.5 text-[11px] text-slate-500">
@@ -2861,11 +2836,65 @@
 
       // 1. Render các đơn đang hoạt động
       activeOrders.forEach((order, index) => {
-        tbody.appendChild(renderRow(order, index, false));
-        if (mobileContainer) mobileContainer.appendChild(renderMobileCard(order, index, false));
+        tbody.appendChild(renderRow(order, index, 'active'));
+        if (mobileContainer) mobileContainer.appendChild(renderMobileCard(order, index, 'active'));
       });
 
-      // 2. Render nhóm đơn Đã giao
+      // 2. Render nhóm đơn Kho US đã nhận
+      if (usReceivedOrders.length > 0) {
+        const usGroupHeaderTr = document.createElement('tr');
+        usGroupHeaderTr.className = "bg-blue-50/70 dark:bg-blue-950/30 border-y border-blue-200/80 dark:border-blue-800/60 cursor-pointer select-none transition-colors hover:bg-blue-100/70 dark:hover:bg-blue-900/40";
+        usGroupHeaderTr.onclick = toggleUsReceivedCollapse;
+        usGroupHeaderTr.title = "Bấm để thu gọn hoặc mở rộng danh sách đơn Kho US đã nhận";
+
+        usGroupHeaderTr.innerHTML = `
+          <td colspan="15" class="py-2.5 px-4 text-left">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <div class="w-5 h-5 rounded-lg bg-blue-600 text-white flex items-center justify-center text-xs flex-shrink-0 shadow-sm">
+                  <i data-lucide="package-check" class="w-3.5 h-3.5 stroke-[2.5]"></i>
+                </div>
+                <span class="font-extrabold text-xs sm:text-sm text-blue-900 dark:text-blue-200">
+                  KHO US ĐÃ NHẬN (${usReceivedOrders.length} ĐƠN)
+                </span>
+                <span class="text-[10px] text-blue-700 dark:text-blue-400 font-semibold px-2 py-0.5 rounded-full bg-blue-200/50 dark:bg-blue-900/60">
+                  ${isUsReceivedCollapsed ? 'Đang thu gọn' : 'Đang mở rộng'}
+                </span>
+              </div>
+
+              <div class="flex items-center gap-1.5 text-xs font-bold text-blue-700 dark:text-blue-300">
+                <span>${isUsReceivedCollapsed ? 'Bấm để Mở rộng' : 'Bấm để Thu gọn'}</span>
+                <i data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-200 ${isUsReceivedCollapsed ? '-rotate-90' : 'rotate-0'}"></i>
+              </div>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(usGroupHeaderTr);
+
+        if (mobileContainer) {
+          const mUsGroup = document.createElement('div');
+          mUsGroup.className = "bg-blue-50/80 dark:bg-blue-950/30 px-3.5 py-2.5 flex items-center justify-between cursor-pointer select-none";
+          mUsGroup.onclick = toggleUsReceivedCollapse;
+          mUsGroup.innerHTML = `
+            <div class="flex items-center gap-2">
+              <span class="w-5 h-5 rounded-lg bg-blue-600 text-white flex items-center justify-center"><i data-lucide="package-check" class="w-3.5 h-3.5"></i></span>
+              <span class="font-extrabold text-xs text-blue-900 dark:text-blue-200">KHO US ĐÃ NHẬN (${usReceivedOrders.length} ĐƠN)</span>
+            </div>
+            <span class="text-[11px] font-bold text-blue-700 dark:text-blue-300">${isUsReceivedCollapsed ? 'Mở rộng ▸' : 'Thu gọn ▾'}</span>
+          `;
+          mobileContainer.appendChild(mUsGroup);
+        }
+
+        if (!isUsReceivedCollapsed) {
+          usReceivedOrders.forEach((order, uIdx) => {
+            const rowIndex = activeOrders.length + uIdx;
+            tbody.appendChild(renderRow(order, rowIndex, 'us_received'));
+            if (mobileContainer) mobileContainer.appendChild(renderMobileCard(order, rowIndex, 'us_received'));
+          });
+        }
+      }
+
+      // 3. Render nhóm đơn Đã giao
       if (deliveredOrders.length > 0) {
         const groupHeaderTr = document.createElement('tr');
         groupHeaderTr.className = "bg-emerald-50/70 dark:bg-emerald-950/30 border-y border-emerald-200/80 dark:border-emerald-800/60 cursor-pointer select-none transition-colors hover:bg-emerald-100/70 dark:hover:bg-emerald-900/40";
@@ -2912,9 +2941,9 @@
 
         if (!isDeliveredCollapsed) {
           deliveredOrders.forEach((order, dIdx) => {
-            const rowIndex = activeOrders.length + dIdx;
-            tbody.appendChild(renderRow(order, rowIndex, true));
-            if (mobileContainer) mobileContainer.appendChild(renderMobileCard(order, rowIndex, true));
+            const rowIndex = activeOrders.length + usReceivedOrders.length + dIdx;
+            tbody.appendChild(renderRow(order, rowIndex, 'delivered'));
+            if (mobileContainer) mobileContainer.appendChild(renderMobileCard(order, rowIndex, 'delivered'));
           });
         }
       }
@@ -4081,6 +4110,7 @@
         undoStack: (undoStack || []).slice(-MAX_UNDO),
         redoStack: (redoStack || []).slice(-MAX_UNDO),
         isDeliveredCollapsed: !!isDeliveredCollapsed,
+        isUsReceivedCollapsed: !!isUsReceivedCollapsed,
         settings: {
           adminPhone: adminPhone || '0877642888',
           adminPin: adminPin || '271140',
@@ -4120,6 +4150,10 @@
         if (typeof data.isDeliveredCollapsed === 'boolean') {
           isDeliveredCollapsed = data.isDeliveredCollapsed;
           localStorage.setItem(DELIVERED_COLLAPSED_KEY, isDeliveredCollapsed ? 'true' : 'false');
+        }
+        if (typeof data.isUsReceivedCollapsed === 'boolean') {
+          isUsReceivedCollapsed = data.isUsReceivedCollapsed;
+          localStorage.setItem(US_RECEIVED_COLLAPSED_KEY, isUsReceivedCollapsed ? 'true' : 'false');
         }
 
         if (data.settings) {
@@ -4245,6 +4279,7 @@
         undoStack: (undoStack || []).slice(-MAX_UNDO),
         redoStack: (redoStack || []).slice(-MAX_UNDO),
         isDeliveredCollapsed: !!isDeliveredCollapsed,
+        isUsReceivedCollapsed: !!isUsReceivedCollapsed,
         cloudConfig: localStorage.getItem(CLOUD_CONFIG_KEY) || DEFAULT_CLOUD_CONFIG,
         cloudRoom: localStorage.getItem(CLOUD_ROOM_KEY) || DEFAULT_CLOUD_ROOM,
         theme: localStorage.getItem('theme') || 'light'
@@ -4521,6 +4556,10 @@
       if (typeof dataObj.isDeliveredCollapsed === 'boolean') {
         isDeliveredCollapsed = dataObj.isDeliveredCollapsed;
         localStorage.setItem(DELIVERED_COLLAPSED_KEY, isDeliveredCollapsed ? 'true' : 'false');
+      }
+      if (typeof dataObj.isUsReceivedCollapsed === 'boolean') {
+        isUsReceivedCollapsed = dataObj.isUsReceivedCollapsed;
+        localStorage.setItem(US_RECEIVED_COLLAPSED_KEY, isUsReceivedCollapsed ? 'true' : 'false');
       }
 
       localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
